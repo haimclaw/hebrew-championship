@@ -710,9 +710,16 @@ function checkDict(){
 }
 /* answer by voice (browser speech recognition, Hebrew); typing always works too */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;let micOff=false,rec=null;
+let pickedField=null;document.addEventListener('focusin',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('tin'))pickedField=e.target;});
 function putHeard(text){
   const q=Q&&Q.cur;if(!q||q.kind!=='type'||Q.locked)return;
   const ins=[...document.querySelectorAll('.tin')].filter(i=>!i.readOnly&&!i.disabled);
+  /* If she tapped an answer field since the last recording, the new words go there and earlier words stay.
+     Otherwise a new recording replaces only what the previous recording put in; anything typed by hand stays. */
+  let target=pickedField&&ins.includes(pickedField)?pickedField:null;pickedField=null;
+  if(target&&target.value.trim()&&target.value!==target.dataset.voice)target=null;
+  for(const f of ins){if(f.dataset.voice!==undefined){if((!target||f===target)&&f.value===f.dataset.voice){f.value='';f.style.borderColor='';}delete f.dataset.voice;}}
+  {const c0=$('fb');if(c0&&c0.querySelector('.heard')){c0.textContent='';c0.className='fb';}}
   const words=text.trim().split(/\s+/).filter(Boolean),got=[];let rest=[];
   for(let i=0;i<words.length;i++){let hit=null;
     if(i+1<words.length)hit=matchAns(q,words[i]+' '+words[i+1]);
@@ -720,8 +727,8 @@ function putHeard(text){
     hit=matchAns(q,words[i]);if(hit)got.push(hit);else rest.push(words[i]);}
   const whole=matchAns(q,text.trim());
   const put=[...new Set(whole?[whole]:got)];if(!put.length&&rest.length)put.push(rest.join(' '));
-  for(const v of put){const f=ins.find(i=>!i.value.trim());if(!f)break;f.value=v;f.style.borderColor='';}
-  const c=$('fb');if(c&&!c.textContent){c.className='fb';c.innerHTML=`<span class="why">שמעתי: ${esc(text.trim())}. אפשר לתקן ואז ללחוץ בדיקה.</span>`;}
+  for(const v of put){const f=(target&&!target.value.trim())?target:ins.find(i=>!i.value.trim());if(!f)break;f.value=v;f.dataset.voice=v;f.style.borderColor='';}
+  const c=$('fb');if(c&&!c.textContent){c.className='fb';c.innerHTML=`<span class="why heard">שמעתי: ${esc(text.trim())}. אפשר לתקן ואז ללחוץ בדיקה.</span>`;}
 }
 /* voice answers. The browser may end a listening session early and still deliver the words a moment later,
    so handlers stay attached until the words arrive; the session is asked to stop (never cut) once words are in;
