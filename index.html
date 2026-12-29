@@ -42,6 +42,21 @@ main{max-width:720px;margin:0 auto;padding:16px 14px 60px}
 .rd-h1,.rd-bar .rd-h1{background:#ffe066;color:#222}.rd-h2,.rd-bar .rd-h2{background:#9be7a6;color:#222}.rd-h3,.rd-bar .rd-h3{background:#ffb3c7;color:#222}.rd-h4,.rd-bar .rd-h4{background:#a8d4ff;color:#222}
 .rd-load textarea{width:100%;min-height:200px;border:2px solid var(--line);border-radius:14px;padding:10px;font:inherit;background:var(--card);color:inherit}
 .rd-hint{color:var(--muted);font-size:14px;margin:4px 0 10px}
+.srow{text-align:center;margin:-4px 0 12px}.sbtn{border:2px solid var(--line);background:var(--card);color:inherit;border-radius:14px;height:42px;padding:0 16px;font-weight:700;font-size:15px}
+.srp{position:fixed;left:0;right:0;top:0;height:100%;z-index:30;background:var(--bg);display:flex;flex-direction:column;max-width:720px;margin:0 auto}
+.srp .srh{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.srp .srh input{flex:1;min-width:0;height:44px;border:2px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:17px;background:var(--card);color:inherit}
+.srp .srh button{height:44px;min-width:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:inherit;font-weight:800;font-size:16px}
+.srp .srn{font-size:14px;color:var(--muted);min-width:44px;text-align:center}
+.srp .srq{width:100%;font-size:14px;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srp .srb{flex:1;overflow-y:auto;position:relative;padding:10px 14px 40px;-webkit-overflow-scrolling:touch}
+.sr-text{line-height:2;font-size:18px}.sr-text p{margin:0 0 12px}.sr-text h4{margin:0 0 10px;font-size:1.2em}.sr-text span{border-radius:4px}
+.sr-text span.hit{outline:2px solid var(--o);background:#ffd8a8;color:#222}.sr-text span.hit.cur{background:#ff922b;color:#fff;outline-color:#d9480f}
+.sr-text span.para{background:#dbe9ff;color:#222}.sr-text span.para.rd-h1{background:#ffe066}.sr-text span.para.rd-h2{background:#9be7a6}.sr-text span.para.rd-h3{background:#ffb3c7}.sr-text span.para.rd-h4{background:#a8d4ff}
+.sr-text span.pfirst{box-shadow:-4px 0 0 #3f7fd6}.srp .srx{width:100%;display:flex;gap:6px}.srp .srx button{flex:1;font-size:15px;font-weight:700}
+.sr-text span.ans{background:#ff922b!important;color:#fff;box-shadow:0 0 0 2px #d9480f}
+.srp .srm{width:100%;font-size:14px;margin:0;color:var(--text,inherit);font-weight:700}
+.srp textarea{width:100%;min-height:180px;border:2px solid var(--line);border-radius:14px;padding:10px;font:inherit;background:var(--card);color:inherit}
 .tq{font-size:21px;font-weight:700;line-height:1.45;margin:6px 0 4px}
 .final{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 14px 12px;margin-bottom:18px}
 .final h3{margin:0 0 4px;font-size:19px}.final .when{color:var(--muted);font-size:14px;margin:0 0 8px}
@@ -378,6 +393,12 @@ const TQ=[
 {ty:'mc',w:'מי המציא את המילה "מטוס"?',ans:'חיים נחמן ביאליק',opts:['אליעזר בן יהודה','יוסף קלוזנר','אהרן מזי"א'],ex:'את "מטוס" המציא המשורר חיים נחמן ביאליק.'},
 {ty:'mc',w:'מי חידש את המילה "אווירון"?',ans:'אליעזר בן יהודה',opts:['חיים נחמן ביאליק','יוסף קלוזנר','אהרן מזי"א'],ex:'בן יהודה חידש את "אווירון" מהמילה העתיקה אוויר.'}
 ];
+/* where each answer is, without the text itself: [paragraph, word position, word count, (more pairs), check].
+   The paragraph is found on the device by the first two or three words it starts with (TQA); the check is a short
+   fingerprint of the answer's words, so if the saved text differs nothing wrong gets marked. */
+const TQL=[[3,5,2,"p4n"],[3,25,3,"w59"],[4,22,9,"iho"],[5,17,8,"ox3"],[5,45,3,"p45"],[5,37,7,"ec5"],[4,31,4,"gok"],[4,47,9,"lwf"],[7,16,7,"wjp"],[7,29,4,"fza"],[19,3,3,"5tq"],[20,12,5,"588"],[7,33,9,"xgg"],[7,44,5,"c6h"],[7,49,6,"0xh"],[7,67,12,"8k0"],[8,9,12,"i3c"],[8,29,11,"3kn"],[8,40,7,"k5u"],[9,14,5,"rl8"],[9,37,5,"epn"],[10,28,1,"f96"],[11,3,3,"rvo"],[11,11,10,"4pe"],[11,43,10,"b66"],[11,53,9,"2by"],[12,18,5,"q6n"],[12,10,4,"9on"],[12,31,9,"wet"],[12,40,4,"9ii"],[13,14,4,"n4n"],[14,15,4,"uha"],[14,41,6,"rz1"],[14,32,9,"0u3"],[14,52,7,"90g"],[15,17,4,"0nz"],[15,0,3,"g45"],[16,0,6,6,3,"n4z"],[16,9,4,"hgl"],[16,9,4,25,10,"7s3"],[16,44,2,"e7u"],[17,20,3,"x5e"],[17,27,6,"2j6"],[17,40,8,"1r8"],[17,48,14,"5bv"],[2,1,2,"hrs"],[13,0,3,14,4,"t2n"],[15,3,3,17,4,"0lc"],[12,10,2,18,5,"csd"],[14,20,4,41,6,"jnx"],[14,0,2,15,4,"zof"]];
+const TQA={2:'מאת רוביק',3:'לפני כמעט',4:'מצד אחד',5:'כל זה נכון',6:'מדוע אנחנו קוראים',7:'העברית הפכה',8:'עם החייאתה',9:'כדי שאפשר',10:'ואיך ממציאים',11:'נכון לפטש אין',
+  12:'למשל כשילד',13:'אליעזר בן יהודה רצה',14:['לכלי הענקי',-6],15:'ההיסטוריון וחוקר',16:'המילה חשמל',17:'כאשר התחילו',18:'מתוך ירחון',19:'1 יידיש',20:'2 לדינו'};
 /* words whose meanings are close, so they are never used as wrong answers for each other */
 const REL=[['התחבט','חוכך'],['הצטער','חרטה'],['מתוסכל','אכזבה'],['עכור','אביך'],['התחלה','בראשית'],['עכשיו','עתה, כעת'],['התמוטט','רעוע'],['דעכה','התעמעם'],['רמאי','תחבולה'],['ערירי','חטטן'],
 ['זמן','עידן','חג'],['אגודה','אלומה'],['ברור','ודאי'],['הגבלה','גבול','אבטחה'],['ארוחה','האכלה'],['אות','הדגשה','אופי'],['ותיק','זקן'],['אב','זקן'],['חבר','אדם'],['הדרכה','השכלה'],
@@ -389,7 +410,7 @@ const CATS={
  o:{name:'מילים הפוכות',full:'מילים בעלות משמעות מנוגדת',c:'var(--o)',ic:'⇄',items:O.map((x,i)=>({k:'o'+i,cat:'o',n:i+1,w:x[0],a:x[1]}))},
  n:{name:'מילים נרדפות',full:'מילים בעלות משמעות קרובה',c:'var(--n)',ic:'≈',items:N.map((x,i)=>({k:'n'+i,cat:'n',n:i+1,w:x[0],a:x[1].split(', ')}))},
  l:{name:'מילותיים',full:'מילה עברית במקום מילה לועזית',c:'var(--l)',ic:'ע',items:LZ.map((x,i)=>({k:'l'+i,cat:'l',n:i+1,w:x[0],a:x[1].split(', ')}))},
- t:{name:'שאלות על פי הטקסט',full:'שאלות על פי הטקסט "על השפה העברית החדשה" (עמודים 178 עד 180)',c:'#3f7fd6',ic:'?',unit:'שאלות',items:TQ.map((x,i)=>({...x,k:'t'+i,cat:'t',n:i+1,a:[x.ans||x.accept[0]]}))}
+ t:{name:'שאלות על פי הטקסט',full:'שאלות על פי הטקסט "על השפה העברית החדשה" (עמודים 178 עד 180)',c:'#3f7fd6',ic:'?',unit:'שאלות',items:TQ.map((x,i)=>({...x,k:'t'+i,cat:'t',n:i+1,p:TQL[i][0],loc:TQL[i],a:[x.ans||x.accept[0]]}))}
 };
 const ALL=[...CATS.s.items,...CATS.o.items,...CATS.n.items,...CATS.l.items,...CATS.t.items];
 /* typed answers: every word gets the same number of fields (the most any word in that list has), so the fields don't hint how many answers exist */
@@ -504,7 +525,7 @@ function tick(){if(!AC||!song)return;const S=SONGS[song],dt=60/S.bpm/2;
     step++;nextT+=dt;}}
 function playScene(){if(!AC||AC.state!=='running')return;const want=P.mus?scene:null;if(want===song)return;
   song=want;step=0;nextT=AC.currentTime+.15;clearInterval(seq);seq=song?setInterval(tick,60):null;setVols();}
-function setScene(n){scene=n;playScene();}
+function setScene(n){scene=n;if($('srp'))srClose();playScene();}
 function duck(on){ducked=on;setVols();}
 /* phones start sound only after a tap */
 addEventListener('pointerdown',()=>{if(ac()&&AC.state!=='running')AC.resume().then(playScene).catch(()=>{});else playScene();},true);
@@ -639,7 +660,7 @@ function drawFlash(){
   else if(it.cat==='l')back=`<p class="ask">בעברית אומרים במקום ${esc(it.w)}</p><div class="big">${esc(it.a.join(' / '))}</div>`;
   else back=`<p class="ask">מילים קרובות ל${esc(it.w)}</p><div class="syns">${it.a.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
   app.innerHTML=`<div class="qtop"><span>${F.i+1}/${F.deck.length}</span><div class="prog"><i style="width:${F.i/F.deck.length*100}%"></i></div></div>
-  <div class="flash"><div class="fc" id="fc" data-act="flip" role="button" tabindex="0" aria-label="הפוך כרטיס"><div class="face front"><p class="ask">${it.cat==='t'?'שאלה על פי הטקסט':it.cat==='s'?'מה פירוש המילה?':it.cat==='o'?'מה ההפך?':it.cat==='l'?'מה המילה העברית?':'מה דומה לה?'}</p><div class="big">${esc(it.w)}</div>${it.cat==='s'?sayBtn(it.sp[0]):''}<p class="hint">לחצי כדי להפוך</p></div><div class="face back">${back}</div></div></div>
+  <div class="flash"><div class="fc" id="fc" data-act="flip" role="button" tabindex="0" aria-label="הפוך כרטיס"><div class="face front"><p class="ask">${it.cat==='t'?'שאלה על פי הטקסט':it.cat==='s'?'מה פירוש המילה?':it.cat==='o'?'מה ההפך?':it.cat==='l'?'מה המילה העברית?':'מה דומה לה?'}</p><div class="big">${esc(it.w)}</div>${it.cat==='s'?sayBtn(it.sp[0]):''}<p class="hint">לחצי כדי להפוך</p></div><div class="face back">${back}</div></div></div>${it.cat==='t'?SBTN:''}
   <div class="btns"><button class="btn alt" data-act="fno">עוד לא</button><button class="btn" data-act="fyes">ידעתי!</button></div>`;
 }
 
@@ -765,7 +786,7 @@ function drawQ(){
     body=`<div class="slots">${Array.from({length:n},(_,j)=>`<span class="slot ${j<q.built.length?'f':''}" id="sl${j}">${j<sh.length?esc(sh[j]):''}</span>`).join('')}</div>
     <div class="tray">${q.tiles.map((t,j)=>`<button class="lt" data-act="tile" data-j="${j}" ${t.used||Q.locked?'disabled':''}>${esc(t.ch)}</button>`).join('')}</div>
     <div class="tools"><button data-act="tback" ${Q.locked?'disabled':''}>מחיקה</button><button data-act="thint" ${Q.locked?'disabled':''}>רמז</button><button class="go" data-act="tcheck" ${Q.locked||q.built.length<n?'disabled':''}>בדיקה</button></div>`;}
-  app.innerHTML=`${top}<div class="qcard">${q.prompt}</div>${body}<div class="fb" id="fb"></div><div id="nx"></div>`;
+  app.innerHTML=`${top}<div class="qcard">${q.prompt}</div>${q.it&&q.it.cat==='t'&&!Q.cfg.exam&&!Q.cfg.blitz?SBTN:''}${body}<div class="fb" id="fb"></div><div id="nx"></div>`;
   if(Q.cfg.exam){stopQ();const lim=(q.kind==='dict'||q.kind==='type')?30:20;let left=lim;const upd=()=>{const b=$('qtb'),l=$('ql');if(b)b.style.width=(left/lim*100)+'%';if(l)l.textContent=left;};upd();
     qtimer=setInterval(()=>{if(!Q||Q.cur!==q||Q.locked){stopQ();return;}left--;upd();if(left<=0){stopQ();document.querySelectorAll('.opt,.tin,[data-act=dcheck]').forEach(b=>b.disabled=true);document.querySelectorAll('.opt,#mcheck').forEach(b=>b.disabled=true);document.querySelectorAll('.opt').forEach((b,k)=>{if(q.opts&&(q.kind==='multi'?q.good.has(q.opts[k]):q.opts[k]===q.ans))b.classList.add('ok');});q.why='נגמר הזמן';feedback(false,q);}},1000);}
   if(q.say)speak(q.say);
@@ -822,7 +843,7 @@ function checkDict(){
   if(!Q.cfg.exam&&ok&&q.tried){
     Q.locked=true;lockAll();addPts(5);beep(true);$('nx').innerHTML='';
     const fb=$('fb');fb.className='fb ok pop';fb.innerHTML='תיקנת! כל הכבוד +5'+(foundTxt()?`<span class="why">${foundTxt()}</span>`:'')+(q.ex?`<span class="why">${q.ex}</span>`:'');
-    setTimeout(()=>{if(Q&&Q.cur===q){Q.i++;nextQ();}},q.ex?2600:1800);return;
+    setTimeout(goFree(()=>{if(Q&&Q.cur===q){Q.i++;nextQ();}}),q.ex?2600:1800);return;
   }
   lockAll();$('nx').innerHTML='';
   if(!ok)q.why=`כתבת: ${esc(vals.filter(Boolean).join(', '))}<br>${q.kind==='type'?q.why:esc(q.it.m)}`;
@@ -926,7 +947,7 @@ function feedback(ok,q){
   const go=()=>{if(Q&&Q.cur===q){Q.i++;nextQ();}};
   if(Q.cfg.blitz){setTimeout(go,ok?450:1300);return;}
   if(Q.cfg.exam){setTimeout(go,ok?700:2000);return;}
-  if(ok)setTimeout(go,q.ex?2600:q.moreTxt?2200:1100);else $('nx').innerHTML=`<button class="btn" data-act="next">הבא</button>`;
+  if(ok)setTimeout(goFree(go),q.ex?2600:q.moreTxt?2200:1100);else $('nx').innerHTML=`<button class="btn" data-act="next">הבא</button>`;
 }
 function endBlitz(){
   curArea=null;setScene('menu');  const sc=Q.right*10;const rec=sc>P.best;if(rec){P.best=sc;save();}
@@ -995,7 +1016,8 @@ function readerLoad(){
   $('rdfile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();
     r.onload=()=>rdSet(String(r.result||''));r.onerror=()=>toastMsg('לא הצלחתי לקרוא את הקובץ. אפשר להדביק את הטקסט במקום.');r.readAsText(f,'utf-8');});
 }
-function rdSet(t){t=t.replace(/\r/g,'').trim();if(!t)return toastMsg('לא נמצא טקסט.');if(t.length>60000)return toastMsg('הטקסט ארוך מדי.');RD={text:t,marks:{},size:RD.size||20};rdUndo=[];rdSave();reader();}
+function rdStore(t,say){t=String(t).replace(/\r/g,'').trim();if(!t){say('לא נמצא טקסט.');return false;}if(t.length>60000){say('הטקסט ארוך מדי.');return false;}RD={text:t,marks:{},size:RD.size||20};rdUndo=[];rdSave();return true;}
+function rdSet(t){if(rdStore(t,toastMsg))reader();}
 function rdPaint(from,to){const lo=Math.min(from,to),hi=Math.max(from,to),prev={};
   for(let i=lo;i<=hi;i++){prev[i]=RD.marks[i]||0;if(rdTool.c)RD.marks[i]=rdTool.c;else delete RD.marks[i];}
   rdUndo.push(prev);if(rdUndo.length>50)rdUndo.shift();rdSave();
@@ -1020,6 +1042,80 @@ document.addEventListener('click',e=>{const box=e.target.closest&&e.target.close
   let best=null,bd=1e9;for(const sp of box.querySelectorAll('[data-act=rw]')){const r=sp.getBoundingClientRect();
     const dx=Math.max(r.left-e.clientX,0,e.clientX-r.right),dy=Math.max(r.top-e.clientY,0,e.clientY-r.bottom),d=dx*dx+dy*dy;if(d<bd){bd=d;best=sp;}}
   if(best&&bd<=40*40)readerAct('rw',best);});
+/* ===== Search in the text, over the question =====
+   A panel on top of the question screen: the question underneath is not redrawn, so what was typed or chosen stays.
+   It shows the text saved by the reading screen (with its marks); the search marks matches and moves between them.
+   It never jumps to the answer by itself. The text lives only on this device, never in this file. */
+const SBTN='<div class="srow"><button class="sbtn" data-act="sopen">🔍 חיפוש בטקסט</button></div>';
+let SR_={hits:[],cur:-1},SRQT='',SRWAIT=null,SRIT=null,SRS={key:'',lvl:0},SRTOP=0;
+/* while the text is open, the move to the next question waits until it is closed */
+const goFree=f=>()=>{if($('srp'))SRWAIT=f;else f();};
+const stripN=t=>t.replace(/[\u0591-\u05C7]/g,'');
+function srFit(){const pn=$('srp'),v=window.visualViewport;if(!pn)return;if(v){pn.style.top=v.offsetTop+'px';pn.style.height=v.height+'px';}else{pn.style.top='0';pn.style.height='100%';}}
+function srOpen(){let pn=$('srp');if(!pn){pn=document.createElement('div');pn.id='srp';pn.className='srp';pn.setAttribute('role','dialog');pn.setAttribute('aria-label','חיפוש בטקסט');document.body.appendChild(pn);}
+  const fl=/:flash$/.test(curArea||''),it=fl?(F&&F.deck&&F.deck[F.i]):(Q&&Q.cur&&Q.cur.it);SRQT=it&&it.cat==='t'?it.w:'';SRIT=it&&it.cat==='t'?it:null;
+  /* help marks belong to one question: a new question starts with none */
+  const key=SRIT?SRIT.k+'@'+(fl?'f'+F.i:'q'+Q.i):'';if(key!==SRS.key)SRS={key,lvl:0};
+  document.body.style.overflow='hidden';srDraw(SRQT);srFit();srApply(true);}
+function srClose(){const b=$('srb');if(b)SRTOP=b.scrollTop;const pn=$('srp');if(pn)pn.remove();const f=SRWAIT;SRWAIT=null;if(f)setTimeout(f,700);document.body.style.overflow='';SR_={hits:[],cur:-1};}
+function srDraw(qt){const pn=$('srp');const qline=qt?`<p class="srq">השאלה: ${esc(qt)}</p>`:'';
+  if(!RD.text){pn.innerHTML=`<div class="srh"><b style="flex:1">חיפוש בטקסט</b><button data-act="sclose" aria-label="סגירה">✕</button>${qline}</div>
+    <div class="srb"><p class="rd-hint">עוד לא נשמר טקסט במכשיר הזה. מדביקים אותו כאן פעם אחת, והוא נשמר גם למסך "קריאה עם מרקר".</p>
+    <textarea id="srin" placeholder="הדביקי כאן את הטקסט"></textarea><div class="btns"><button class="btn" data-act="ssave">שמירה</button></div><p class="rd-hint" id="srmsg"></p></div>`;return;}
+  let n=0;const paras=RD.text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const html=paras.map((p,pi)=>{const parts=p.split(/(\s+)/).map(t=>/^\s+$/.test(t)||!t?esc(t):`<span data-w="${n}" class="${RD.marks[n]?'rd-h'+RD.marks[n++]:(n++,'')}">${esc(t)}</span>`).join('');
+    return pi===0&&p.length<70?`<h4>${parts}</h4>`:`<p>${parts}</p>`;}).join('');
+  pn.innerHTML=`<div class="srh"><input id="srq" type="search" dir="rtl" lang="he" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="מה לחפש?" aria-label="מה לחפש">
+    <span class="srn" id="srn"></span><button data-act="sprev" aria-label="התוצאה הקודמת">▲</button><button data-act="snext" aria-label="התוצאה הבאה">▼</button><button data-act="sclose" aria-label="סגירה">✕</button>${qline}
+    ${SRIT&&SRIT.loc?`<div class="srx"><button data-act="spara" id="spara">📍 איפה הפסקה?</button><button data-act="sans" id="sans" ${SRS.lvl>=1?'':'hidden'}>✏️ סמני את התשובה</button></div>`:''}
+    <p class="srm" id="srm" hidden></p></div>
+    <div class="srb" id="srb"><div class="sr-text">${html}</div></div>`;
+  const inp=$('srq');let tm=null;
+  inp.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(srFind,250);});
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(tm);if(!SR_.q||SR_.q!==inp.value.trim())srFind();else srGo(1);}});
+  if(!TOUCH)setTimeout(()=>inp.focus(),60);}
+/* matches are found on the text without vowel signs, and every word they touch is lit */
+function srFind(){const inp=$('srq'),box=$('srb');if(!inp||!box)return;
+  box.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit','cur'));
+  const raw=inp.value.trim();SR_={hits:[],cur:-1,q:raw};const qn=stripN(raw).replace(/\s+/g,' ');
+  if(qn.length<2){$('srn').textContent=raw?'עוד אות':'';return;}
+  const words=[...box.querySelectorAll('[data-w]')];let txt='',owner=[];
+  words.forEach((w,i)=>{const t=stripN(w.textContent);if(i)txt+=' ',owner.push(-1);for(const ch of t){txt+=ch;owner.push(i);}});
+  let from=0,k;while((k=txt.indexOf(qn,from))!==-1){const set=[];for(let j=k;j<k+qn.length;j++)if(owner[j]>=0&&!set.includes(owner[j]))set.push(owner[j]);SR_.hits.push(set.map(i=>words[i]));from=k+1;}
+  SR_.hits.forEach(h=>h.forEach(w=>w.classList.add('hit')));
+  if(!SR_.hits.length){$('srn').textContent='לא נמצא';return;}
+  srGo(1);}
+function srGo(d){if(!SR_.hits.length)return;const box=$('srb');if(SR_.cur>=0)SR_.hits[SR_.cur].forEach(w=>w.classList.remove('cur'));
+  SR_.cur=(SR_.cur+d+SR_.hits.length)%SR_.hits.length;const h=SR_.hits[SR_.cur];h.forEach(w=>w.classList.add('cur'));
+  $('srn').textContent=(SR_.cur+1)+'/'+SR_.hits.length;
+  const top=h[0].getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop;box.scrollTop=Math.max(0,top-box.clientHeight/3);}
+/* paragraph of the answer: find the words it starts with, and light everything up to where the next paragraph starts.
+   Works also when the pasted text has its paragraphs joined or split into more lines. */
+const normT=t=>stripN(String(t)).replace(/[^\u05D0-\u05EA0-9a-zA-Z]+/g,' ').trim();
+function srFindPara(p){const box=$('srb');if(!box||!TQA[p])return null;
+  const words=[...box.querySelectorAll('[data-w]')],nw=words.map(w=>normT(w.textContent));
+  const seqAt=(a,from)=>{const A=normT(a).split(' ');outer:for(let i=from;i<nw.length;i++){let j=0,k=i;while(j<A.length){while(k<nw.length&&!nw[k])k++;if(k>=nw.length)return -1;
+      const ws=nw[k].split(' ');for(const x of ws){if(j>=A.length)break;if(x!==A[j])continue outer;j++;}k++;}return i;}return -1;};
+  /* an anchor is its first words, or [words, how many words before them the paragraph starts] */
+  const at=(q,from)=>{const A=TQA[q],ph=Array.isArray(A)?A[0]:A,off=Array.isArray(A)?A[1]:0;for(let i=Math.max(0,from-off);;){const o=seqAt(ph,i);if(o<0)return -1;if(o+off>=from)return o+off;i=o+1;}};
+  const st=at(p,0);if(st<0)return null;
+  let end=-1;for(const q in TQA){if(+q===p)continue;const o=at(q,st+1);if(o>st&&(end<0||o<end))end=o;}
+  if(end<0)end=words.length;return words.slice(st,end);}
+function srFingerprint(t){let h=5381;for(const c of t)h=((h*33)^c.codePointAt(0))>>>0;return h.toString(36).slice(-3);}
+/* lvl 1: the paragraph; lvl 2: also the answer inside it. Marks are only on screen, never saved with her own marks. */
+function srApply(first){const box=$('srb'),m=$('srm');if(!box)return;box.querySelectorAll('.para,.pfirst,.ans').forEach(x=>x.classList.remove('para','pfirst','ans'));
+  if(!SRS.lvl||!SRIT||!SRIT.loc){if(first)box.scrollTop=SRTOP;return;}
+  const loc=SRIT.loc,ws=srFindPara(loc[0]);m.hidden=false;
+  if(!ws||!ws.length){m.textContent='לא מצאתי את הפסקה בטקסט ששמור במכשיר, אז לא סימנתי כלום. אפשר לחפש מילה מהשאלה.';if(first)box.scrollTop=SRTOP;return;}
+  ws.forEach(w=>w.classList.add('para'));ws[0].classList.add('pfirst');let msg='התשובה נמצאת בפסקה המסומנת בכחול.',tgt=ws[0];
+  if(SRS.lvl>=2){const rs=[],idx=[];for(let k=1;k+1<loc.length;k+=2)for(let n=0;n<loc[k+1];n++)idx.push(loc[k]+n);
+    const words=idx.map(n=>ws[n]);
+    if(words.some(x=>!x)||srFingerprint(normT(words.map(x=>x.textContent).join(' ')))!==loc[loc.length-1])msg='הטקסט במכשיר קצת שונה, ולכן לא סימנתי את התשובה. היא בפסקה המסומנת בכחול.';
+    else{words.forEach(x=>x.classList.add('ans'));msg='התשובה מסומנת בכתום.';tgt=words[0];}}
+  m.textContent=msg;const b=$('sans');if(b)b.hidden=false;
+  const top=tgt.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop;box.scrollTop=Math.max(0,top-(SRS.lvl>=2?box.clientHeight/3:14));}
+if(window.visualViewport)visualViewport.addEventListener('resize',srFit);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('srp')&&!$('srp').hidden)srClose();});
 /* ===== Events ===== */
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el||el.disabled)return;
@@ -1030,6 +1126,12 @@ document.addEventListener('click',e=>{
   if(a==='settings')return openSet();
   if(a==='closeset'){$('sheet').hidden=true;return;}
   if(a==='reader')return reader();
+  if(a==='sopen')return srOpen();
+  if(a==='spara'){SRS.lvl=Math.max(SRS.lvl,1);return srApply(false);}
+  if(a==='sans'){SRS.lvl=2;return srApply(false);}
+  if(a==='sclose')return srClose();
+  if(a==='snext'||a==='sprev')return srGo(a==='snext'?1:-1);
+  if(a==='ssave'){if(rdStore(($('srin')||{}).value||'',m=>{const f=$('srmsg');if(f)f.textContent=m;}))srDraw(SRQT);srApply(false);return;}
   if(/^(rw|rcol|rrange|rundo|rsize|rclear|rnew|rpaste)$/.test(a))return readerAct(a,el);
   if(a==='cat')return cat(el.dataset.id);
   if(a==='list')return list(el.dataset.id);
