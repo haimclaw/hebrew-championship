@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fff6dc,#1b1435);--ink:light-dark(#2b1d52,#fff4d9);--card:light-dark(#ffffff,#29204f);
 --muted:light-dark(#6b5f8a,#c9bfe6);--line:light-dark(#ecdfc0,#40357a);--soft:light-dark(#f6eedb,#221a44);
---s:#7b5cff;--o:#ff6b4a;--n:#0fa58f;--sun:#ffc928;--ok:#1fae5b;--bad:#e5484d}
+--s:#7b5cff;--o:#ff6b4a;--n:#0fa58f;--l:#d9488b;--sun:#ffc928;--ok:#1fae5b;--bad:#e5484d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,"Arial Hebrew",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -34,6 +34,21 @@ main{max-width:720px;margin:0 auto;padding:16px 14px 60px}
 .bar{height:10px;border-radius:5px;background:rgba(255,255,255,.3);margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:#fff;border-radius:5px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.rd-bar{position:sticky;top:58px;z-index:4;background:var(--bg);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0;border-bottom:2px solid var(--line);margin-bottom:10px}
+.rd-bar button{height:40px;min-width:40px;padding:0 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:14px;color:inherit}
+.rd-bar .sw2{width:40px;padding:0}.rd-bar .on{outline:3px solid var(--text,#333);outline-offset:1px}
+.rd-text{line-height:2.1;user-select:none;-webkit-user-select:none}.rd-text p{margin:0 0 14px}.rd-text h4{margin:0 0 12px;font-size:1.25em}
+.rd-text span{border-radius:4px;padding:1px 0;cursor:pointer}.rd-text span.st{outline:2px dashed var(--o)}
+.rd-h1{background:#ffe066;color:#222}.rd-h2{background:#9be7a6;color:#222}.rd-h3{background:#ffb3c7;color:#222}.rd-h4{background:#a8d4ff;color:#222}
+.rd-load textarea{width:100%;min-height:200px;border:2px solid var(--line);border-radius:14px;padding:10px;font:inherit;background:var(--card);color:inherit}
+.rd-hint{color:var(--muted);font-size:14px;margin:4px 0 10px}
+.tq{font-size:21px;font-weight:700;line-height:1.45;margin:6px 0 4px}
+.final{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 14px 12px;margin-bottom:18px}
+.final h3{margin:0 0 4px;font-size:19px}.final .when{color:var(--muted);font-size:14px;margin:0 0 8px}
+.stage{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.stage .sn{flex:1 1 100%;min-width:0}.stage .sn b{font-size:16px}.stage .sn small{display:block;color:var(--muted);font-size:13px}
+.stage .pr{height:38px;padding:0 12px;border-radius:12px;background:var(--c2,var(--s));color:#fff;font-weight:700;font-size:14px}
+.bring{border-top:1px solid var(--line);padding-top:9px;font-size:14px}.bring b{display:block;margin-bottom:2px}
 .tile{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;text-align:start;min-height:84px}
 .tile b{display:block;font-size:18px}.tile small{color:var(--muted);font-size:14px}
 .tile.hot{border-color:var(--bad)}
@@ -303,6 +318,66 @@ const N=[
 ['זקן','בא בימים, ישיש, סב, קשיש'],['חבר','ידיד, מכר, עמית, רע'],['חג','יום טוב, מועד'],['בודד','גלמוד'],['חניך','תלמיד'],
 ['כסף','הון, ממון, מעות'],['ליצן','בדחן, בדרן, לץ, מוקיון'],['התקפה','הסתערות'],['זמן','מועד, עת'],['בורר','מנפה, ממיין, בוחר']
 ];
+/* Hebrew word instead of a foreign word: ['foreign word','Hebrew word, another Hebrew word'].
+   Word bank (Dec 29), each pair checked against the Academy of the Hebrew Language; Hebrew in the Academy's spelling. */
+const LZ=[['שטרודל','כרוכית'],['אינטרנט','מרשתת'],['פודקאסט','הסכת'],['זפזופ','שלטוט'],['סטיקר','דבקית'],['ז\'אנר','סוגה'],['ביס','נגיסה'],
+['פנצ\'ר','נקר'],['בונוס','הטבה'],['קונדיטוריה','מגדנייה'],['פאניקה','תבהלה'],['סקייטבורד','גלגשת'],['וירוס','נגיף'],['גול','שער'],
+['קורקינט חשמלי','גלגינוע'],['צליאק','דגנת'],['סטיקלייט','מקלור'],['קמפינג','מחנאות'],['שנורקל','צנרן']];
+/* Questions on the article about the new Hebrew language (book pp. 178-180), written in our own words.
+   ty: mc = choose, tf = true or false, type = short typed answer. ans is the right answer, ex a one-line explanation. */
+const TQ=[
+{ty:'mc',w:'באיזו שנה התחילה התקופה החדשה בחיי השפה העברית?',ans:'1881',opts:['1948','1917','1700'],ex:'לפי המאמר, העברית החדשה התחילה לפני כמאה ושלושים שנה, בשנת 1881.'},
+{ty:'type',w:'מי נקרא "אבי" העברית החדשה?',accept:['אליעזר בן יהודה','בן יהודה','אליעזר בן-יהודה'],ex:'אליעזר בן יהודה נחשב לאבא של העברית החדשה.'},
+{ty:'tf',w:'העברית נולדה בשנת 1881, ולפני כן לא דיברו ולא כתבו בה.',ans:'לא נכון',ex:'בעברית כתבו כבר לפני אלפי שנים, למשל את התנ"ך. בשנת 1881 רק התחילה תקופה חדשה.'},
+{ty:'mc',w:'מה באמת התחיל בשנת 1881?',ans:'תקופה חדשה בחיי השפה העברית',opts:['שפה חדשה שלא הייתה קודם','האלף-בית העברי','כתיבת התנ"ך'],ex:'בשנה הזאת לא נולדה שפה חדשה. העברית כבר הייתה קיימת, ורק נפתח שלב חדש בחייה.'},
+{ty:'mc',w:'איך קוראים לשלב הזה, שבו העברית חזרה להיות שפה מדוברת?',ans:'תחיית הלשון העברית',opts:['גלות הלשון','עידן התנ"ך','לשון חכמים'],ex:'קוראים לזה תחיית הלשון, כי זה כמו לידה מחדש של השפה.'},
+{ty:'tf',w:'"תחייה" של שפה היא כמו לידה מחדש שלה.',ans:'נכון',ex:'המאמר מסביר שהתקופה הזאת היא מעין לידה מחדש של השפה.'},
+{ty:'mc',w:'מה כבר נכתב בעברית לפני אלפי שנים?',ans:'התנ"ך',opts:['אתרי אינטרנט','עיתונים יומיים','ספרי מחשבים'],ex:'התנ"ך, חלק גדול מהתלמוד, ספרי דת, שירה ומדע נכתבו בעברית לאורך הדורות.'},
+{ty:'tf',w:'העברית היא מהשפות הוותיקות ביותר שעדיין קיימות.',ans:'נכון',ex:'כך כתוב במאמר: העברית היא מהשפות העתיקות ביותר שעוד קיימות.'},
+{ty:'mc',w:'כשרוב היהודים חיו בגולה, באיזו שפה הם דיברו בדרך כלל?',ans:'בשפת המדינה שבה נולדו וחיו',opts:['רק בעברית','רק באנגלית','רק בשפת התנ"ך'],ex:'בגולה דיברו בשפת המקום, ולפעמים גם בשפה יהודית כמו יידיש או לדינו.'},
+{ty:'mc',w:'אילו שתי שפות יהודיות מוזכרות במאמר?',ans:'יידיש ולדינו',opts:['ערבית ויוונית','אנגלית וצרפתית','ארמית ולטינית'],ex:'היהודים בגולה דיברו בעיקר יידיש או לדינו.'},
+{ty:'mc',w:'היידיש היא שפה שהתפתחה ב...',ans:'גרמניה',opts:['ספרד','תימן','מרוקו'],ex:'לפי ההערה בעמוד, היידיש התפתחה בגרמניה, ורבים מיהודי אירופה דיברו בה.'},
+{ty:'mc',w:'הלדינו (ספרדית יהודית) הייתה השפה של היהודים מ...',ans:'ספרד וסביבותיה',opts:['גרמניה','רוסיה','פולין'],ex:'לפי ההערה בעמוד, את הלדינו דיברו וכתבו יהודים מספרד ומהאזור שסביבה.'},
+{ty:'mc',w:'למה שימשה העברית את היהודים בגולה?',ans:'לתפילות וללימודי הדת',opts:['לקניות בשוק','לשיחות בבית','לעיתון היומי'],ex:'בגולה השתמשו בעברית בעיקר לתפילה וללימוד, ולא לדיבור רגיל.'},
+{ty:'type',w:'איך קראו לעברית בגולה? "לשון ה..."',accept:['לשון הקודש','הקודש','קודש'],ex:'קראו לה לשון הקודש, כי השתמשו בה לתפילה וללימודי קודש.'},
+{ty:'tf',w:'בגולה לא היו בכלל סופרים ומשוררים שכתבו בעברית.',ans:'לא נכון',ex:'היו סופרים ומשוררים שכתבו בעברית, אבל לא דיברו בה בחיי היום-יום.'},
+{ty:'mc',w:'מה קורה לשפה שלא מדברים בה ולא משתמשים בה ביום-יום?',ans:'היא קופאת ולא מתפתחת',opts:['היא גדלה מהר מאוד','היא נהיית שפה של כל העולם','היא מקבלת מילים חדשות כל יום'],ex:'שפה שלא משתמשים בה בחיי היום-יום נשארת כמו שהיא ולא מתפתחת.'},
+{ty:'mc',w:'מי התחילו לדבר, לקרוא ולכתוב בעברית כשהיא חזרה לחיים?',ans:'תלמידים, עיתונאים, שופטים ומוכרים בחנויות',opts:['רק רבנים','רק משוררים','רק תיירים'],ex:'העברית נכנסה לכל מקום: לבית הספר, לעיתון, לבית המשפט, לאוניברסיטה ולחנות.'},
+{ty:'tf',w:'גם היום עולים חדשים לומדים עברית כשהם מגיעים לארץ.',ans:'נכון',ex:'המאמר כותב שזה קורה גם היום, ושרוב העולים לומדים את השפה.'},
+{ty:'mc',w:'בשביל מי העברית נעשתה השפה החשובה והעיקרית?',ans:'בשביל העולים, ובעיקר בשביל הילדים שלהם',opts:['רק בשביל התיירים','רק בשביל הרבנים','בשביל אף אחד'],ex:'גם בשביל העולים, ובוודאי בשביל הילדים שלהם, העברית נהייתה השפה העיקרית.'},
+{ty:'mc',w:'למה היה צריך להמציא הרבה מילים חדשות?',ans:'כי המילים שהיו לא הספיקו',opts:['כי שכחו את כל המילים הישנות','כי רצו שפה קצרה יותר','כי אסור היה להשתמש במילים מהתנ"ך'],ex:'בגלות העברית לא התפתחה כמו שפה רגילה, ולכן חסרו בה מילים לחיים החדשים.'},
+{ty:'tf',w:'מחדשי העברית קיבלו על עצמם משימה קלה מאוד.',ans:'לא נכון',ex:'המאמר אומר שזו הייתה משימה קשה מאוד.'},
+{ty:'type',w:'ילד רצה לפצח אגוזים בפטיש. איזה פועל הוא המציא? (רמז: מתחיל ב-ל)',accept:['לפטש','תפטש','פטש'],ex:'הילד המציא את המילה "לפטש" מהמילה פטיש, אף שאין מילה כזאת בעברית.'},
+{ty:'mc',w:'מאיזו מילה בנה הילד את הפועל "לפטש"?',ans:'פטיש',opts:['פיצוח','אגוז','פסח'],ex:'"לפטש" נבנה מהמילה פטיש, כמו שממציאים מילים חדשות ממילים קיימות.'},
+{ty:'tf',w:'רוב המילים שילדים ממציאים הופכות לחלק מהשפה העברית.',ans:'לא נכון',ex:'רוב המילים שילדים ממציאים לא נכנסות לשפה, אבל מחדשי העברית המציאו כך אלפי מילים.'},
+{ty:'mc',w:'איך מחדשי העברית המציאו את המילים החדשות?',ans:'לפי מילים שמצאו בעברית העתיקה',opts:['העתיקו מילים מאנגלית','הגרילו אותיות','המציאו צלילים חדשים לגמרי'],ex:'הם השתמשו במילים מהעברית העתיקה כדי לבנות מילים חדשות.'},
+{ty:'mc',w:'מה עשו עם המילים החדשות כדי שיהפכו לחלק מהשפה?',ans:'כתבו אותן במילון, וכולם התחילו להשתמש בהן',opts:['שמרו אותן בסוד','מחקו אותן אחרי שנה','שלחו אותן לחוץ לארץ'],ex:'מילה נכנסת לשפה כשהיא נכתבת במילון וכולם משתמשים בה.'},
+{ty:'type',w:'איזו מילה המציא הרופא אהרן מזי"א למחלה עם כתמים אדומים על העור?',accept:['אדמת'],ex:'הוא קרא למחלה "אדמת", בגלל הכתמים האדומים.'},
+{ty:'mc',w:'מה היה המקצוע של אהרן מזי"א?',ans:'רופא',opts:['משורר','מורה','עיתונאי'],ex:'הוא היה רופא, והעברית שלו הייתה טובה מאוד.'},
+{ty:'mc',w:'למה בחרו דווקא בשם "אדמת" ולא "אדומית"?',ans:'כי זו התבנית של שמות מחלות רבות',opts:['כי זה קצר יותר','כי כך אמר ילד','כי זו מילה מיידיש'],ex:'"אדמת" בנויה באותו משקל כמו חצבת, שעלת וצהבת.'},
+{ty:'mc',w:'איזו מילה בנויה באותו משקל כמו "אדמת", כשם של מחלה?',ans:'צהבת',opts:['מעטפה','מטוס','עיפרון'],ex:'חצבת, שעלת וצהבת הן מחלות באותו משקל כמו אדמת.'},
+{ty:'type',w:'איזו מילה המציא אליעזר בן יהודה לשקית הנייר שעוטפים בה מכתב?',accept:['מעטפה'],ex:'בן יהודה המציא את המילה "מעטפה", מלשון לעטוף.'},
+{ty:'type',w:'בן יהודה לקח את המילה העתיקה "אוויר" ובנה ממנה שם לכלי שעף בשמים. מה השם?',accept:['אווירון','אוירון'],ex:'בן יהודה חידש את המילה "אווירון" מהמילה אוויר.'},
+{ty:'mc',w:'איזו מילה המציא המשורר חיים נחמן ביאליק לכלי שעף בשמים?',ans:'מטוס',opts:['אווירון','מעופף','טייסת'],ex:'ביאליק המציא את המילה "מטוס".'},
+{ty:'mc',w:'מאיזה פועל בנה ביאליק את המילה "מטוס"?',ans:'לטוס',opts:['לעוף','לרוץ','לשוט'],ex:'במשנה ובתלמוד משתמשים בפועל "לטוס" במקום "לעוף", ומשם בא "מטוס".'},
+{ty:'tf',w:'בתחרות בין "אווירון" ל"מטוס" ניצחה המילה "אווירון".',ans:'לא נכון',ex:'בסוף ניצחה המילה "מטוס".'},
+{ty:'type',w:'איזה שם נתן פרופסור יוסף קלוזנר לחפץ ארוך שיש בתוכו עופרת וכותבים בו?',accept:['עיפרון','עפרון'],ex:'קלוזנר קרא לו "עיפרון", בגלל העופרת שבתוכו.'},
+{ty:'mc',w:'מה היה פרופסור יוסף קלוזנר?',ans:'היסטוריון וחוקר ספרות',opts:['רופא','משורר','ממציא מכונות'],ex:'יוסף קלוזנר היה היסטוריון וחוקר ספרות.'},
+{ty:'tf',w:'המילה "חשמל" היא מילה חדשה שהמציאו בעברית החדשה.',ans:'לא נכון',ex:'המילה "חשמל" כבר כתובה בתנ"ך. רק נתנו לה משמעות חדשה.'},
+{ty:'mc',w:'במה הייתה קשורה המילה "חשמל" בתנ"ך?',ans:'באור חזק מאוד',opts:['במים','ברעש גדול','בקור'],ex:'בתנ"ך המילה "חשמל" קשורה לאור חזק מאוד.'},
+{ty:'mc',w:'למה בחרו דווקא במילה "חשמל" לזרם שמפעיל מנורות ומכונות?',ans:'כי זו מילה מהתנ"ך שלא השתמשו בה, וקשורה לאור',opts:['כי היא נשמעת כמו באנגלית','כי ילד המציא אותה','כי היא הכי קצרה'],ex:'חיפשו מילה לזרם, ובחרו במילה עתיקה שלא הייתה בשימוש.'},
+{ty:'type',w:'איך קוראים למי שעובד במקצוע שקשור בחשמל?',accept:['חשמלאי'],ex:'מי שעובד בחשמל נקרא "חשמלאי".'},
+{ty:'type',w:'איזו מילה הומצאה למכשיר שעושה חשבונות, כותב ומסדר מידע?',accept:['מחשב'],ex:'כי המכשיר כאילו יודע לחשוב בעצמו, קראו לו "מחשב".'},
+{ty:'mc',w:'כמה מילים חודשו בעברית ולא היו בה לפני כמאה ושלושים שנה?',ans:'כמאה אלף',opts:['כמאה','כאלף','כמיליון'],ex:'המאמר מדבר על כמאה אלף מילים חדשות.'},
+{ty:'tf',w:'היום כבר לא ממציאים מילים חדשות בעברית.',ans:'לא נכון',ex:'החידושים לא נפסקו, וממשיכים לחדש מילים כל הזמן.'},
+{ty:'mc',w:'למה ממשיכים לחדש מילים עד היום?',ans:'כדי שהשפה תהיה עשירה ונוכל לומר בה כל דבר',opts:['כדי לבלבל את התלמידים','כדי להחליף את התנ"ך','כדי שהשפה תהיה קצרה יותר'],ex:'החידוש נמשך, כדי שבעברית יהיו מילים לכל מה שרוצים להגיד או לכתוב.'},
+{ty:'mc',w:'מי כתב את המאמר "על השפה העברית החדשה"?',ans:'רוביק רוזנטל',opts:['אליעזר בן יהודה','חיים נחמן ביאליק','יוסף קלוזנר'],ex:'את המאמר כתב רוביק רוזנטל.'},
+{ty:'mc',w:'מי המציא את המילה "מעטפה"?',ans:'אליעזר בן יהודה',opts:['חיים נחמן ביאליק','יוסף קלוזנר','אהרן מזי"א'],ex:'את "מעטפה" המציא אליעזר בן יהודה.'},
+{ty:'mc',w:'מי המציא את המילה "עיפרון"?',ans:'יוסף קלוזנר',opts:['אליעזר בן יהודה','חיים נחמן ביאליק','אהרן מזי"א'],ex:'את "עיפרון" המציא פרופסור יוסף קלוזנר.'},
+{ty:'mc',w:'מי המציא את המילה "אדמת"?',ans:'אהרן מזי"א',opts:['אליעזר בן יהודה','חיים נחמן ביאליק','יוסף קלוזנר'],ex:'את "אדמת" המציא הרופא אהרן מזי"א.'},
+{ty:'mc',w:'מי המציא את המילה "מטוס"?',ans:'חיים נחמן ביאליק',opts:['אליעזר בן יהודה','יוסף קלוזנר','אהרן מזי"א'],ex:'את "מטוס" המציא המשורר חיים נחמן ביאליק.'},
+{ty:'mc',w:'מי חידש את המילה "אווירון"?',ans:'אליעזר בן יהודה',opts:['חיים נחמן ביאליק','יוסף קלוזנר','אהרן מזי"א'],ex:'בן יהודה חידש את "אווירון" מהמילה העתיקה אוויר.'}
+];
 /* words whose meanings are close, so they are never used as wrong answers for each other */
 const REL=[['התחבט','חוכך'],['הצטער','חרטה'],['מתוסכל','אכזבה'],['עכור','אביך'],['התחלה','בראשית'],['עכשיו','עתה, כעת'],['התמוטט','רעוע'],['דעכה','התעמעם'],['רמאי','תחבולה'],['ערירי','חטטן'],
 ['זמן','עידן','חג'],['אגודה','אלומה'],['ברור','ודאי'],['הגבלה','גבול','אבטחה'],['ארוחה','האכלה'],['אות','הדגשה','אופי'],['ותיק','זקן'],['אב','זקן'],['חבר','אדם'],['הדרכה','השכלה'],
@@ -312,11 +387,13 @@ const related=(a,b)=>REL.some(g=>g.includes(a)&&g.includes(b));
 const CATS={
  s:{name:'איות',full:'איות ופירוש מילים',c:'var(--s)',ic:'א',items:S.map((x,i)=>({k:'s'+i,cat:'s',n:i+1,w:x[0],s:x[1],m:x[2],sp:x[3]||[x[0]]}))},
  o:{name:'מילים הפוכות',full:'מילים בעלות משמעות מנוגדת',c:'var(--o)',ic:'⇄',items:O.map((x,i)=>({k:'o'+i,cat:'o',n:i+1,w:x[0],a:x[1]}))},
- n:{name:'מילים נרדפות',full:'מילים בעלות משמעות קרובה',c:'var(--n)',ic:'≈',items:N.map((x,i)=>({k:'n'+i,cat:'n',n:i+1,w:x[0],a:x[1].split(', ')}))}
+ n:{name:'מילים נרדפות',full:'מילים בעלות משמעות קרובה',c:'var(--n)',ic:'≈',items:N.map((x,i)=>({k:'n'+i,cat:'n',n:i+1,w:x[0],a:x[1].split(', ')}))},
+ l:{name:'עברית במקום לועזית',full:'מילה עברית במקום מילה לועזית',c:'var(--l)',ic:'ע',items:LZ.map((x,i)=>({k:'l'+i,cat:'l',n:i+1,w:x[0],a:x[1].split(', ')}))},
+ t:{name:'שאלות על המאמר',full:'שאלות על המאמר "על השפה העברית החדשה" (עמודים 178 עד 180)',c:'#3f7fd6',ic:'?',unit:'שאלות',items:TQ.map((x,i)=>({...x,k:'t'+i,cat:'t',n:i+1,a:[x.ans||x.accept[0]]}))}
 };
-const ALL=[...CATS.s.items,...CATS.o.items,...CATS.n.items];
+const ALL=[...CATS.s.items,...CATS.o.items,...CATS.n.items,...CATS.l.items,...CATS.t.items];
 /* typed answers: every word gets the same number of fields (the most any word in that list has), so the fields don't hint how many answers exist */
-const MAXF={o:Math.max(...CATS.o.items.map(i=>i.a.length)),n:Math.max(...CATS.n.items.map(i=>i.a.length)),s:1};
+const MAXF={o:Math.max(...CATS.o.items.map(i=>i.a.length)),n:Math.max(...CATS.n.items.map(i=>i.a.length)),l:Math.max(...CATS.l.items.map(i=>i.a.length)),t:1,s:1};
 const byKey=Object.fromEntries(ALL.map(i=>[i.k,i]));
 
 /* ===== Progress (saved in this browser only) ===== */
@@ -468,8 +545,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').hidden=true;});
 function addPts(n){P.pts+=n;save();const e=$('pts');e.textContent=P.pts;e.parentNode.classList.remove('pop');void e.offsetWidth;e.parentNode.classList.add('pop');}
 
 /* ===== Countdown to Monday 21.12.2026 ===== */
-function countTxt(){const t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),d=Math.round((new Date(2026,11,25)-a)/864e5);
-  if(d>2)return`עוד ${d} ימים לגמר`;if(d===2)return'עוד יומיים לגמר';if(d===1)return'מחר הגמר!';if(d===0)return'היום הגמר! בהצלחה!';return'אפשר להמשיך לתרגל';}
+function countTxt(){const t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),d=Math.round((new Date(2027,0,4)-a)/864e5);
+  const day=' · יום שני, 4 בינואר';if(d>2)return`עוד ${d} ימים לגמר`+day;if(d===2)return'עוד יומיים לגמר'+day;if(d===1)return'מחר הגמר!'+day;if(d===0)return'היום הגמר! בהצלחה!';return'אפשר להמשיך לתרגל';}
 
 const OWL=`<svg viewBox="0 0 160 170" width="100%" aria-hidden="true"><ellipse cx="80" cy="104" rx="58" ry="60" fill="#ffc928"/><ellipse cx="80" cy="120" rx="36" ry="38" fill="#fff4d9"/><circle cx="56" cy="88" r="22" fill="#fff"/><circle cx="104" cy="88" r="22" fill="#fff"/><circle cx="60" cy="90" r="10" fill="#2b1d52"/><circle cx="100" cy="90" r="10" fill="#2b1d52"/><circle cx="63" cy="86" r="3.5" fill="#fff"/><circle cx="103" cy="86" r="3.5" fill="#fff"/><path d="M72 104h16l-8 12z" fill="#ff6b4a"/><path d="M30 62 80 42l50 20-50 20z" fill="#2b1d52"/><path d="M52 72v14c18 10 38 10 56 0V72L80 82z" fill="#2b1d52"/><path d="M128 62v30" stroke="#ff6b4a" stroke-width="4"/><circle cx="128" cy="96" r="6" fill="#ff6b4a"/><path d="M40 160c10-6 20-6 26 0M94 160c10-6 20-6 26 0" stroke="#ff6b4a" stroke-width="6" stroke-linecap="round" fill="none"/></svg>`;
 
@@ -478,9 +555,14 @@ let timer=null,qtimer=null;const stopQ=()=>{if(qtimer){clearInterval(qtimer);qti
 function home(){
   stopTimer();curArea=null;setScene('menu');hdr();
   const mk=mistakes().length;
-  app.innerHTML=`<section class="hero"><div><h2>אליפות העברית</h2><p>כיתה ד' · איות, הפכים ונרדפות</p><span class="count">${countTxt()}</span></div><div>${OWL}</div></section>
+  app.innerHTML=`<section class="hero"><div><h2>אליפות העברית</h2><p>כיתה ד' · איות, הפכים, נרדפות ועברית במקום לועזית</p><span class="count">${countTxt()}</span></div><div>${OWL}</div></section>
+  <section class="final" aria-label="הגמר"><h3>הגמר ביום שני, 4 בינואר</h3><p class="when">שלושה שלבים. בכל שלב אפשר לקפוץ לתרגול המתאים:</p>
+  <div class="stage"><span class="sn"><b>שלב 1 · איות</b></span><button class="pr" style="--c2:var(--s)" data-act="cat" data-id="s">איות</button><button class="pr" style="--c2:#5b3fd6" data-act="go" data-id="s" data-m="quiz:sdict">הכתבה</button></div>
+  <div class="stage"><span class="sn"><b>שלב 2 · נרדפות, הפכים ושאלות על טקסטים</b><small>את המאמר אפשר לטעון למסך הקריאה ולסמן בו במרקר</small></span><button class="pr" style="--c2:var(--n)" data-act="cat" data-id="n">נרדפות</button><button class="pr" style="--c2:var(--o)" data-act="cat" data-id="o">הפכים</button><button class="pr" style="--c2:#3f7fd6" data-act="go" data-id="t" data-m="quiz:tq">שאלות על המאמר</button><button class="pr" style="--c2:#7a5cd6" data-act="reader">קריאה עם מרקר</button></div>
+  <div class="stage"><span class="sn"><b>שלב 3 · חידון קהוט על מה שנלמד החודש</b><small>חידון מהיר בטלפון, אז כדאי לתרגל מהר</small></span><button class="pr" style="--c2:var(--o)" data-act="blitz">אתגר מהיר</button><button class="pr" style="--c2:#5b3fd6" data-act="exam">מבחן בזמן</button></div>
+  <div class="bring"><b>להביא לגמר</b>חולצה לבנה, לוח מחיק, טוש מחיק ומחק, וגם סמארטפון לשלב 3</div></section>
   <div class="cats">${Object.entries(CATS).map(([id,c])=>{const t=c.items.length,m=c.items.filter(i=>mastered(i.k)).length;
-    return`<button class="cat" style="background:${c.c}" data-act="cat" data-id="${id}"><span class="ic">${c.ic}</span><span><b>${c.name}</b><small>${t} מילים · ${m} כבר שלך</small><span class="bar"><i style="width:${Math.round(m/t*100)}%"></i></span></span></button>`}).join('')}</div>
+    return`<button class="cat" style="background:${c.c}" data-act="cat" data-id="${id}"><span class="ic">${c.ic}</span><span><b>${c.name}</b><small>${t} ${c.unit||'מילים'} · ${m} כבר שלך</small><span class="bar"><i style="width:${Math.round(m/t*100)}%"></i></span></span></button>`}).join('')}</div>
   <div class="row2"><button class="tile blitz" data-act="blitz"><b>אתגר מהיר</b><small>60 שניות · שיא: ${P.best}</small></button>
   <button class="tile ${mk?'hot':''}" data-act="review" ${mk?'':'disabled'}><b>תיקון טעויות</b><small>${mk?mk+' מילים לחזור עליהן':'אין טעויות כרגע'}</small></button></div>
   <button class="tile exam" data-act="exam"><b>מבחן בזמן</b><small>20 שאלות מכל הנושאים, עם שעון לכל שאלה, כמו בתחרות${P.examBest!=null?` · שיא: ${P.examBest}/20`:''}</small></button>
@@ -494,11 +576,11 @@ function stats(){
   const pct=m=>m&&(m.r+m.w)?Math.round(m.r/(m.r+m.w)*100):null;
   const known=ALL.filter(i=>mastered(i.k));
   const hard=ALL.filter(i=>st(i.k).w>0).sort((a,b)=>st(b.k).w-st(a.k).w||st(a.k).c-st(b.k).c).slice(0,12);
-  const lab=i=>i.cat==='o'?`${esc(i.w)} ⇄ ${esc(i.a.join(' / '))}`:esc(i.w);
-  const M=[['s','איות (בחירה ובנייה)','var(--s)'],['d','הכתבה','#5b3fd6'],['o','הפכים (בחירה)','var(--o)'],['ot','הפכים (הקלדה)','var(--o)'],['n','נרדפות (בחירה)','var(--n)'],['nt','נרדפות (הקלדה)','var(--n)']];
+  const lab=i=>i.cat==='t'?`${esc(i.w)} <small>${esc(i.a[0])}</small>`:i.cat==='o'?`${esc(i.w)} ⇄ ${esc(i.a.join(' / '))}`:i.cat==='l'?`${esc(i.w)} = ${esc(i.a.join(' / '))}`:esc(i.w);
+  const M=[['s','איות (בחירה ובנייה)','var(--s)'],['d','הכתבה','#5b3fd6'],['o','הפכים (בחירה)','var(--o)'],['ot','הפכים (הקלדה)','var(--o)'],['n','נרדפות (בחירה)','var(--n)'],['nt','נרדפות (הקלדה)','var(--n)'],['l','עברית במקום לועזית (בחירה)','var(--l)'],['lt','עברית במקום לועזית (הקלדה)','var(--l)'],['lr','לועזית מעברית (בחירה)','var(--l)'],['lrt','לועזית מעברית (הקלדה)','var(--l)'],['t','שאלות על המאמר','#3f7fd6'],['tt','שאלות על המאמר (הקלדה)','#3f7fd6']];
   const tp=pct(tot),ar=P.ar||{};
   const AREAS=[['s:flash','כרטיסיות איות','go','s','flash'],['s:sdict','הכתבה','go','s','quiz:sdict'],['s:smean','מה הפירוש?','go','s','quiz:smean'],['s:sspell','איך כותבים?','go','s','quiz:sspell'],['s:stiles','בונים את המילה','go','s','quiz:stiles'],
-    ['o:flash','כרטיסיות הפכים','go','o','flash'],['o:otype','מקלידים את ההפך','go','o','quiz:otype'],['o:ofwd','מה ההפך?','go','o','quiz:ofwd'],['n:flash','כרטיסיות נרדפות','go','n','flash'],['n:ntype','מקלידים מילה נרדפת','go','n','quiz:ntype'],['n:nmix','מה דומה?','go','n','quiz:nmix'],['blitz','אתגר מהיר','blitz'],['exam','מבחן בזמן','exam'],['review','תיקון טעויות','review']];
+    ['o:flash','כרטיסיות הפכים','go','o','flash'],['o:otype','מקלידים את ההפך','go','o','quiz:otype'],['o:ofwd','מה ההפך?','go','o','quiz:ofwd'],['n:flash','כרטיסיות נרדפות','go','n','flash'],['n:ntype','מקלידים מילה נרדפת','go','n','quiz:ntype'],['n:nmix','מה דומה?','go','n','quiz:nmix'],['l:flash','כרטיסיות עברית במקום לועזית','go','l','flash'],['l:ltype','מקלידים את המילה העברית','go','l','quiz:ltype'],['l:lfwd','מה המילה העברית?','go','l','quiz:lfwd'],['l:lrtype','איך אומרים בלועזית?','go','l','quiz:lrtype'],['l:lrfwd','מה המילה הלועזית?','go','l','quiz:lrfwd'],['t:tq','שאלות על המאמר','go','t','quiz:tq'],['t:flash','כרטיסיות על המאמר','go','t','flash'],['blitz','אתגר מהיר','blitz'],['exam','מבחן בזמן','exam'],['review','תיקון טעויות','review']];
   const allQ=Object.values(ar).reduce((a,x)=>a+x.q,0);
   const areaRow=([k,name,act,id,m])=>{const x=ar[k]||{q:0,t:0},none=x.q===0,few=!none&&x.q<5;
     if(k==='review'&&!mistakes().length&&none)return'';
@@ -520,18 +602,22 @@ function cat(id){
   lastCat=id;  stopTimer();curArea=null;setScene('menu');const c=CATS[id];hdr(c.name);document.body.style.setProperty('--c',c.c);
   const M={s:[['flash','כרטיסיות','מילה, פירוש ומשפט. הופכים בלחיצה','כ'],['quiz:sdict','הכתבה','שומעים את המילה, כותבים ובודקים','✎'],['quiz:smean','מה הפירוש?','בוחרים את הפירוש או את המילה הנכונה','?'],['quiz:sspell','איך כותבים?','בוחרים את האיות הנכון','א'],['quiz:stiles','בונים את המילה','מסדרים אותיות לפי הפירוש','אב']],
     o:[['flash','כרטיסיות','מילה וההפך שלה','כ'],['quiz:otype','מקלידים את ההפך','בלי אפשרויות, כמו בתחרות','✎'],['quiz:ofwd','מה ההפך?','בוחרים את המילה ההפוכה','⇄']],
-    n:[['flash','כרטיסיות','מילה והמילים הקרובות לה','כ'],['quiz:ntype','מקלידים מילה נרדפת','בלי אפשרויות, כמו בתחרות','✎'],['quiz:nmix','מה דומה?','מוצאים מילה קרובה במשמעות','≈']]}[id];
+    n:[['flash','כרטיסיות','מילה והמילים הקרובות לה','כ'],['quiz:ntype','מקלידים מילה נרדפת','בלי אפשרויות, כמו בתחרות','✎'],['quiz:nmix','מה דומה?','מוצאים מילה קרובה במשמעות','≈']],
+    l:[['flash','כרטיסיות','מילה לועזית והמילה העברית שלה','כ'],['quiz:ltype','מקלידים את המילה העברית','בלי אפשרויות, כמו בתחרות','✎'],['quiz:lfwd','מה המילה העברית?','בוחרים את המילה העברית הנכונה','ע'],['quiz:lrtype','איך אומרים בלועזית?','שומעים מילה בעברית ומקלידים או אומרים את הלועזית','✎'],['quiz:lrfwd','מה המילה הלועזית?','שומעים מילה בעברית ובוחרים את הלועזית','?']],
+    t:[['quiz:tq','שאלות על המאמר','בחירה, נכון או לא נכון, ותשובות קצרות','?'],['flash','כרטיסיות','שאלה, ומאחור התשובה וההסבר','כ']]}[id];
   const skey=m=>m==='flash'?id+':flash':id+':'+m.split(':')[1];
-  const pt=P.pt||'both',Mv=M.filter(m=>!(pt==='mc'&&/:(otype|ntype)$/.test(m[0]))&&!(pt==='type'&&/:(ofwd|nmix)$/.test(m[0])));
+  const pt=P.pt||'both',Mv=M.filter(m=>!(pt==='mc'&&/:(otype|ntype|ltype|lrtype)$/.test(m[0]))&&!(pt==='type'&&/:(ofwd|nmix|lfwd|lrfwd)$/.test(m[0])));
   app.innerHTML=`<h3>${c.full}</h3><div class="modes">${Mv.map(m=>{const sv=getSaved(skey(m[0]));
-    return`<div class="mrow"><button class="mode" data-act="go" data-id="${id}" data-m="${m[0]}"><span class="dot" style="background:${c.c}">${m[3]}</span><span><b>${m[1]}</b><small>${sv?`<span class="cont">ממשיכים מ-${sv.i+1} מתוך ${sv.items.length}</span>`:m[2]+(m[0].startsWith('quiz')?` · כל ${c.items.length} המילים`:'')}</small></span></button>${sv?`<button class="restart" data-act="restart" data-id="${id}" data-m="${m[0]}">מההתחלה</button>`:''}</div>`}).join('')}
-  <button class="mode" data-act="list" data-id="${id}"><span class="dot" style="background:var(--muted)">≡</span><span><b>כל המילים</b><small>רשימה מלאה עם חיפוש</small></span></button></div>`;
+    return`<div class="mrow"><button class="mode" data-act="go" data-id="${id}" data-m="${m[0]}"><span class="dot" style="background:${c.c}">${m[3]}</span><span><b>${m[1]}</b><small>${sv?`<span class="cont">ממשיכים מ-${sv.i+1} מתוך ${sv.items.length}</span>`:m[2]+(m[0].startsWith('quiz')?` · כל ${c.items.length} ${c.unit||'המילים'}`:'')}</small></span></button>${sv?`<button class="restart" data-act="restart" data-id="${id}" data-m="${m[0]}">מההתחלה</button>`:''}</div>`}).join('')}
+  <button class="mode" data-act="list" data-id="${id}"><span class="dot" style="background:var(--muted)">≡</span><span><b>${id==='t'?'כל השאלות והתשובות':'כל המילים'}</b><small>רשימה מלאה עם חיפוש</small></span></button></div>`;
 }
 function list(id){
 curArea=null;setScene('menu');  const c=CATS[id];hdr(c.name);
   const row=i=>{const ck=mastered(i.k)?'<span class="ck">✓</span>':'';
     if(id==='s')return`<div class="li">${ck}<b>${i.n}. ${esc(i.w)}</b><div class="m">${esc(i.m)}</div><div class="x">${markSent(i)}</div></div>`;
     if(id==='o')return`<div class="li">${ck}<b>${esc(i.w)}</b> ⇄ <b>${esc(i.a.join(' / '))}</b></div>`;
+    if(id==='t')return`<div class="li">${ck}<b>${i.n}. ${esc(i.w)}</b><div class="m">${esc(i.a[0])}. ${esc(i.ex)}</div></div>`;
+    if(id==='l')return`<div class="li">${ck}<b>${esc(i.w)}</b> = <b>${esc(i.a.join(' / '))}</b></div>`;
     return`<div class="li">${ck}<b>${esc(i.w)}</b><div class="m">${esc(i.a.join(', '))}</div></div>`;};
   app.innerHTML=`<input class="search" id="q" type="search" placeholder="חיפוש מילה" aria-label="חיפוש מילה"><div id="rows">${c.items.map(row).join('')}</div>`;
   $('q').addEventListener('input',e=>{const v=e.target.value.trim();$('rows').innerHTML=c.items.filter(i=>!v||(i.w+' '+(i.m||'')+' '+(i.a||[]).join(' ')).includes(v)).map(row).join('')||'<p class="note">לא נמצא</p>';});
@@ -547,9 +633,11 @@ function drawFlash(){
   const it=F.deck[F.i];let back='';
   if(it.cat==='s')back=`<div class="mean">${esc(it.m)}</div><p class="sent">${markSent(it)}</p>`;
   else if(it.cat==='o')back=`<p class="ask">ההפך של ${esc(it.w)}</p><div class="big">${esc(it.a.join(' / '))}</div>`;
+  else if(it.cat==='t')back=`<div class="big" style="font-size:24px">${esc(it.a[0])}</div><p class="sent">${esc(it.ex)}</p>`;
+  else if(it.cat==='l')back=`<p class="ask">בעברית אומרים במקום ${esc(it.w)}</p><div class="big">${esc(it.a.join(' / '))}</div>`;
   else back=`<p class="ask">מילים קרובות ל${esc(it.w)}</p><div class="syns">${it.a.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
   app.innerHTML=`<div class="qtop"><span>${F.i+1}/${F.deck.length}</span><div class="prog"><i style="width:${F.i/F.deck.length*100}%"></i></div></div>
-  <div class="flash"><div class="fc" id="fc" data-act="flip" role="button" tabindex="0" aria-label="הפוך כרטיס"><div class="face front"><p class="ask">${it.cat==='s'?'מה פירוש המילה?':it.cat==='o'?'מה ההפך?':'מה דומה לה?'}</p><div class="big">${esc(it.w)}</div>${it.cat==='s'?sayBtn(it.sp[0]):''}<p class="hint">לחצי כדי להפוך</p></div><div class="face back">${back}</div></div></div>
+  <div class="flash"><div class="fc" id="fc" data-act="flip" role="button" tabindex="0" aria-label="הפוך כרטיס"><div class="face front"><p class="ask">${it.cat==='t'?'שאלה על המאמר':it.cat==='s'?'מה פירוש המילה?':it.cat==='o'?'מה ההפך?':it.cat==='l'?'מה המילה העברית?':'מה דומה לה?'}</p><div class="big">${esc(it.w)}</div>${it.cat==='s'?sayBtn(it.sp[0]):''}<p class="hint">לחצי כדי להפוך</p></div><div class="face back">${back}</div></div></div>
   <div class="btns"><button class="btn alt" data-act="fno">עוד לא</button><button class="btn" data-act="fyes">ידעתי!</button></div>`;
 }
 
@@ -558,6 +646,14 @@ let Q=null;
 function optsFrom(correct,pool,n=3){const out=[];for(const x of shuf(pool)){if(out.length>=n)break;if(x!==correct&&!out.includes(x))out.push(x);}return shuf([correct,...out]);}
 function makeQ(it,kind){
   const c=CATS[it.cat];
+  if(it.cat==='t'){
+    /* questions on the article; the explanation shows after every answer, right or wrong */
+    const pr=`<p class="ask">שאלה על המאמר</p><div class="tq">${esc(it.w)}</div>`;
+    if(it.ty==='type')return{it,kind:'type',accept:[it.accept[0]],alt:it.accept,ans:it.accept[0],shown:it.w,ex:esc(it.ex),why:esc(it.ex),
+      prompt:pr+`<div id="dh" hidden><p class="ask">התשובה מתחילה באות ${esc(it.accept[0][0])}</p></div>`};
+    const opts=it.ty==='tf'?['נכון','לא נכון']:shuf([it.ans,...it.opts]);
+    return{it,kind:'mc',prompt:pr,ans:it.ans,opts,ex:esc(it.ex),why:esc(it.ex)};
+  }
   if(it.cat==='s'){
     const others=c.items.filter(x=>x!==it&&!related(x.w,it.w));
     if(kind==='smean'){
@@ -573,14 +669,34 @@ function makeQ(it,kind){
     while(dec.length<2)dec.push(rnd(['י','ו','ה','א']));
     return{it,kind:'tiles',prompt:`<p class="ask">בנו את המילה לפי הפירוש</p>${clue}`,ans:target,letters,tiles:shuf([...letters,...dec]).map(ch=>({ch,used:false})),built:[],why:esc(it.m)};
   }
-  if(kind==='otype'||kind==='ntype'){
+  if(kind==='lrtype'){
+    /* the Hebrew word is shown and read aloud; she answers with the foreign word */
+    const he=it.a[0];
+    return{it,kind:'type',rev:true,say:he,accept:[it.w],ans:it.w,shown:he,
+      prompt:`<p class="ask">איך אומרים בלועזית</p><div class="big">${esc(he)}</div>${sayBtn(he)}<div id="dh" hidden><p class="ask">התשובה מתחילה באות ${esc(it.w[0])}</p></div>`,
+      why:`${esc(he)} = ${esc(it.w)}`};
+  }
+  if(kind==='otype'||kind==='ntype'||kind==='ltype'){
     let shown,accept,ask,also='';
     if(it.cat==='o'){const flip=it.a.length===1&&Math.random()<.4;shown=flip?it.a[0]:it.w;accept=flip?[it.w]:it.a;ask='מה ההפך של';}
+    else if(it.cat==='l'){shown=it.w;accept=it.a;ask='מה המילה העברית במקום';}
     else{shown=it.w;accept=it.a;ask='מה מילה קרובה במשמעות ל';}
     const hint=accept.map(a=>a[0]).filter((x,i,arr)=>arr.indexOf(x)===i).join(' או ');
     return{it,kind:'type',accept,ans:accept.join(' / '),shown,
       prompt:`<p class="ask">${ask}</p><div class="big">${esc(shown)}</div>${also?`<p class="ask">${also}</p>`:''}<div id="dh" hidden><p class="ask">התשובה מתחילה באות ${esc(hint)}</p></div>`,
-      why:it.cat==='o'?`${esc(it.w)} ⇄ ${esc(it.a.join(' / '))}`:`${esc(it.w)}: ${esc(it.a.join(', '))}`};
+      why:it.cat==='o'?`${esc(it.w)} ⇄ ${esc(it.a.join(' / '))}`:it.cat==='l'?`${esc(it.w)} = ${esc(it.a.join(' / '))}`:`${esc(it.w)}: ${esc(it.a.join(', '))}`};
+  }
+  if(it.cat==='l'&&kind==='lrfwd'){
+    const he=it.a[0];let pool=c.items.filter(x=>x!==it).map(x=>x.w);
+    if(pool.length<3)pool=pool.concat(['טלפון','מוזיקה','קפה','רדיו']);
+    return{it,kind:'mc',rev:true,say:he,prompt:`<p class="ask">איך אומרים בלועזית</p><div class="big">${esc(he)}</div>${sayBtn(he)}`,ans:it.w,opts:optsFrom(it.w,pool),why:`${esc(he)} = ${esc(it.w)}`};
+  }
+  if(it.cat==='l'){
+    /* wrong options: other Hebrew words from this list; while the list is short, also Hebrew words from the synonyms list */
+    const ans=rnd(it.a),bad=new Set([it.w,...it.a]);
+    let pool=c.items.filter(x=>x!==it).flatMap(x=>x.a).filter(x=>!bad.has(x));
+    if(pool.length<3)pool=pool.concat(shuf(CATS.n.items.flatMap(x=>x.a).filter(x=>!bad.has(x)&&!x.includes(' '))).slice(0,12));
+    return{it,kind:'mc',prompt:`<p class="ask">מה המילה העברית במקום</p><div class="big">${esc(it.w)}</div>`,ans,opts:optsFrom(ans,pool),why:`${esc(it.w)} = ${esc(it.a.join(' / '))}`};
   }
   if(it.cat==='o'){
     const flip=it.a.length===1&&Math.random()<.4;
@@ -600,7 +716,7 @@ function makeQ(it,kind){
     return{it,kind:'mc',prompt:`<p class="ask">איזו מילה קרובה במשמעות ל</p><div class="big">${esc(it.w)}</div>`,ans,opts:optsFrom(ans,others.flatMap(x=>x.a)),why:`${esc(it.w)}: ${esc(it.a.join(', '))}`};}
   return{it,kind:'mc',prompt:`<p class="ask">לאיזו מילה הן קרובות?</p><div class="syns">${it.a.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`,ans:it.w,opts:optsFrom(it.w,others.map(x=>x.w)),why:`${esc(it.w)}: ${esc(it.a.join(', '))}`};
 }
-const kindFor=it=>it.cat==='s'?rnd(['smean','sspell','smean']):it.cat==='o'?'ofwd':'nmix';
+const kindFor=it=>it.cat==='t'?'tq':it.cat==='s'?rnd(['smean','sspell','smean']):it.cat==='o'?'ofwd':it.cat==='l'?'lfwd':'nmix';
 function quiz(cfg){
   // cfg: {id, kind} | {review:true} | {blitz:true}
   let items,title,color;
@@ -638,7 +754,7 @@ function drawQ(){
   const top=Q.cfg.exam?`<div class="qtop"><span>${Q.i+1}/${Q.items.length}</span><div class="prog"><i style="width:${Q.i/Q.items.length*100}%"></i></div><span>⏱ <span id="ql"></span></span></div><div class="timer"><i id="qtb" style="width:100%"></i></div>`:Q.cfg.blitz?`<div class="qtop"><span>⏱ <span id="tl">${Q.blitzLeft}</span></span><div class="prog" style="flex:1"></div><span>נכונות: ${Q.right}</span>${Q.streak>=3?`<span class="streak">רצף ${Q.streak}</span>`:''}</div><div class="timer"><i id="tb" style="width:${Q.blitzLeft/60*100}%"></i></div>`
     :`<div class="qtop"><span>${Q.i+1}/${Q.items.length}</span><div class="prog"><i style="width:${Q.i/Q.items.length*100}%"></i></div>${Q.streak>=3?`<span class="streak">רצף ${Q.streak}</span>`:''}</div>`;
   let body;
-  if(q.kind==='dict'||q.kind==='type'){const K=q.kind==='type'?(P.fh==='exact'?q.accept.length:MAXF[q.it.cat]):1;
+  if(q.kind==='dict'||q.kind==='type'){const K=q.kind==='type'?(P.fh==='exact'?q.accept.length:(q.rev?1:MAXF[q.it.cat])):1;
     const fld=j=>`<input ${j?`id="ti${j}"`:'id="dictIn"'} class="search dict tin" type="text" dir="rtl" lang="he" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${q.kind==='type'?(K>1?'תשובה '+(j+1):'הקלידי כאן'):'כתבי כאן את המילה'}" aria-label="${q.kind==='type'?'תשובה '+(j+1):'המילה ששמעת'}">`;
     body=`${q.kind==='type'&&K>1?`<p class="ask" style="text-align:center;margin:0 0 8px">אפשר למלא כמה תשובות שאת זוכרת, ולא חייבים למלא את כל השדות</p>`:''}<div class="tins ${K>1?'two':''}">${Array.from({length:K},(_,j)=>fld(j)).join('')}</div><div class="tools" style="grid-template-columns:repeat(${Q.cfg.exam||(q.kind==='type'&&!P.lh)?1:2},minmax(0,1fr))">${Q.cfg.exam||(q.kind==='type'&&!P.lh)?'':'<button data-act="dhint">רמז</button>'}<button class="go" data-act="dcheck">בדיקה</button></div>${q.kind==='type'&&SR&&!micOff&&P.voice?`<button class="btn alt mic" data-act="mic" id="micBtn">אמרי את התשובה בקול</button>`:''}`;}
   else if(q.kind==='multi')body=`<div class="opts multi">${q.opts.map((o,j)=>`<button class="opt ${q.sel.has(o)?'sel':''}" data-act="msel" data-j="${j}" aria-pressed="${q.sel.has(o)}">${esc(o)}</button>`).join('')}</div><button class="btn" data-act="mcheck" id="mcheck" ${q.sel.size?'':'disabled'}>בדיקה</button>`;
@@ -650,16 +766,19 @@ function drawQ(){
   app.innerHTML=`${top}<div class="qcard">${q.prompt}</div>${body}<div class="fb" id="fb"></div><div id="nx"></div>`;
   if(Q.cfg.exam){stopQ();const lim=(q.kind==='dict'||q.kind==='type')?30:20;let left=lim;const upd=()=>{const b=$('qtb'),l=$('ql');if(b)b.style.width=(left/lim*100)+'%';if(l)l.textContent=left;};upd();
     qtimer=setInterval(()=>{if(!Q||Q.cur!==q||Q.locked){stopQ();return;}left--;upd();if(left<=0){stopQ();document.querySelectorAll('.opt,.tin,[data-act=dcheck]').forEach(b=>b.disabled=true);document.querySelectorAll('.opt,#mcheck').forEach(b=>b.disabled=true);document.querySelectorAll('.opt').forEach((b,k)=>{if(q.opts&&(q.kind==='multi'?q.good.has(q.opts[k]):q.opts[k]===q.ans))b.classList.add('ok');});q.why='נגמר הזמן';feedback(false,q);}},1000);}
+  if(q.say)speak(q.say);
   if(q.kind==='dict'||q.kind==='type'){if(q.kind==='dict')speak(q.ans);const ins=[...document.querySelectorAll('.tin')];
     ins.forEach(inp=>{inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();checkDict();}});inp.addEventListener('input',e=>{inp.style.borderColor='';sfx(e.inputType&&e.inputType.startsWith('delete')?'del':'key');});});
     if(ins[0]&&!TOUCH)setTimeout(()=>ins[0].focus(),60);}
 }
 const normW=t=>String(t).replace(/[\u0591-\u05C7]/g,'').replace(/[\s.,'"!?\-\u05BE\u05F3\u05F4:;]/g,'');
-const modeOf=q=>q.kind==='dict'?'d':q.kind==='type'?q.it.cat+'t':q.it.cat;
+const modeOf=q=>q.kind==='dict'?'d':(q.rev?'lr':q.it.cat)+(q.kind==='type'?'t':'');
 /* in opposites and synonyms the word matters, not its spelling: full or missing י/ו, final letters and sound-alike letters all count */
 const LOOSE={'ת':'ט','ח':'כ','ק':'כ','ע':'א','ש':'ס'};
 const loose=t=>{const a=[...normW(t)].map(c=>FIN[c]||c).filter(c=>c!=='י'&&c!=='ו').map(c=>LOOSE[c]||c);if(a[a.length-1]==='ה')a[a.length-1]='א';return a.join('');};
-function matchAns(q,v){const acc=q.accept||[q.ans];return acc.find(a=>normW(a)===normW(v))||(q.kind==='type'?acc.find(a=>loose(a)===loose(v)):undefined);}
+const looseF=t=>loose(t).replace(/[אה]/g,'');/* foreign words: also ignore א and ה, so פאניקה = פניקה, ז'אנר = זנר */
+function matchAns(q,v){const acc=q.accept||[q.ans];return acc.find(a=>normW(a)===normW(v))||(q.kind==='type'?acc.find(a=>loose(a)===loose(v)||(q.rev&&looseF(a)===looseF(v))):undefined)
+  ||(q.alt&&q.alt.some(a=>normW(a)===normW(v)||loose(a)===loose(v))?acc[0]:undefined);}/* alt: other accepted forms of a single answer */
 function checkDict(){
   if(!Q||!Q.cur||Q.locked||(Q.cur.kind!=='dict'&&Q.cur.kind!=='type'))return;
   const q=Q.cur,ins=[...document.querySelectorAll('.tin')],vals=ins.map(i=>i.value.trim());
@@ -700,8 +819,8 @@ function checkDict(){
   }
   if(!Q.cfg.exam&&ok&&q.tried){
     Q.locked=true;lockAll();addPts(5);beep(true);$('nx').innerHTML='';
-    const fb=$('fb');fb.className='fb ok pop';fb.innerHTML='תיקנת! כל הכבוד +5'+(foundTxt()?`<span class="why">${foundTxt()}</span>`:'');
-    setTimeout(()=>{if(Q&&Q.cur===q){Q.i++;nextQ();}},1800);return;
+    const fb=$('fb');fb.className='fb ok pop';fb.innerHTML='תיקנת! כל הכבוד +5'+(foundTxt()?`<span class="why">${foundTxt()}</span>`:'')+(q.ex?`<span class="why">${q.ex}</span>`:'');
+    setTimeout(()=>{if(Q&&Q.cur===q){Q.i++;nextQ();}},q.ex?2600:1800);return;
   }
   lockAll();$('nx').innerHTML='';
   if(!ok)q.why=`כתבת: ${esc(vals.filter(Boolean).join(', '))}<br>${q.kind==='type'?q.why:esc(q.it.m)}`;
@@ -800,12 +919,12 @@ function feedback(ok,q){
   if(Q.cfg.exam){stopQ();if(!ok)Q.missed.push(q);}
   if(!ok&&!Q.cfg.blitz&&!Q.cfg.exam){Q.re=Q.re||{};const k=q.it.k;if((Q.re[k]||0)<2){Q.re[k]=(Q.re[k]||0)+1;Q.items.splice(Math.min(Q.i+3,Q.items.length),0,q.it);}}
   const fb=$('fb');
-  if(ok){Q.right++;Q.streak++;const bonus=Q.streak>=3?5:0;addPts(10+bonus);beep(true);fb.className='fb ok pop';fb.innerHTML=rnd(PRAISE)+(bonus?' +5 על הרצף':'')+(q.moreTxt?`<span class="why">${q.moreTxt}</span>`:'');if(Q.streak%5===0)confetti(30);}
+  if(ok){Q.right++;Q.streak++;const bonus=Q.streak>=3?5:0;addPts(10+bonus);beep(true);fb.className='fb ok pop';fb.innerHTML=rnd(PRAISE)+(bonus?' +5 על הרצף':'')+(q.moreTxt?`<span class="why">${q.moreTxt}</span>`:'')+(q.ex?`<span class="why">${q.ex}</span>`:'');if(Q.streak%5===0)confetti(30);}
   else{Q.streak=0;beep(false);fb.className='fb no';fb.innerHTML=`${rnd(OOPS)}<span class="why">התשובה הנכונה: <b>${esc(q.ans)}</b><br>${q.why||''}</span>`;}
   const go=()=>{if(Q&&Q.cur===q){Q.i++;nextQ();}};
   if(Q.cfg.blitz){setTimeout(go,ok?450:1300);return;}
   if(Q.cfg.exam){setTimeout(go,ok?700:2000);return;}
-  if(ok)setTimeout(go,q.moreTxt?2200:1100);else $('nx').innerHTML=`<button class="btn" data-act="next">הבא</button>`;
+  if(ok)setTimeout(go,q.ex?2600:q.moreTxt?2200:1100);else $('nx').innerHTML=`<button class="btn" data-act="next">הבא</button>`;
 }
 function endBlitz(){
   curArea=null;setScene('menu');  const sc=Q.right*10;const rec=sc>P.best;if(rec){P.best=sc;save();}
@@ -821,7 +940,7 @@ function endExam(){
   const rec=P.examBest==null||r>P.examBest;if(rec){P.examBest=r;save();}
   hdr('מבחן בזמן');document.body.style.setProperty('--c','#5b3fd6');
   const stars=r>=18?3:r>=13?2:r>0?1:0;if(stars>=2)confetti(stars===3?80:40);if(stars===3)sfx('win');
-  const ans=q=>q.it.cat==='s'?esc(q.it.sp.join(' / ')):q.it.cat==='o'?`${esc(q.it.w)} ⇄ ${esc(q.it.a.join(' / '))}`:`${esc(q.it.w)}: ${esc(q.it.a.join(', '))}`;
+  const ans=q=>q.it.cat==='t'?`${esc(q.it.w)} <b>${esc(q.it.a[0])}</b>`:q.it.cat==='s'?esc(q.it.sp.join(' / ')):q.it.cat==='o'?`${esc(q.it.w)} ⇄ ${esc(q.it.a.join(' / '))}`:q.it.cat==='l'?`${esc(q.it.w)} = ${esc(q.it.a.join(' / '))}`:`${esc(q.it.w)}: ${esc(q.it.a.join(', '))}`;
   app.innerHTML=`<div class="res"><div class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(3-stars)}</i></div><h2>${r} מתוך ${n}</h2>
   <p>זמן: ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} דקות${rec?' · שיא חדש!':` · השיא: ${P.examBest}/${n}`}</p></div>
   ${ms.length?`<h3>המילים שכדאי לחזור עליהן</h3>${ms.map(q=>`<div class="li"><b style="color:${CATS[q.it.cat].c}">${ans(q)}</b><div class="x">${CATS[q.it.cat].name}${q.kind==='dict'?' · הכתבה':''}${q.why==='נגמר הזמן'?' · נגמר הזמן':''}</div></div>`).join('')}
@@ -840,15 +959,71 @@ function result(right,total,redo,id,title){
   Q=null;
 }
 
+
+/* ===== Reading with a highlighter =====
+   The app has no article text in it. The text is loaded once on this device (paste or a .txt file) and kept,
+   with the marks, only in this browser. Tap a word to colour it; in "range" mode tap the first and last word. */
+const RK='aliyat-reader-v1';
+let RD=(()=>{try{return JSON.parse(localStorage.getItem(RK)||'null')}catch(e){return null}})()||{text:'',marks:{},size:20};
+let rdTool={c:1,range:false,start:null},rdUndo=[];
+const rdSave=()=>{try{localStorage.setItem(RK,JSON.stringify(RD))}catch(e){toastMsg('אין מקום לשמור במכשיר הזה')}};
+function toastMsg(m){const f=$('rdmsg');if(f)f.textContent=m;}
+function reader(){
+  stopTimer();curArea='reader';setScene('menu');hdr('קריאה עם מרקר');document.body.style.setProperty('--c','#3f7fd6');
+  if(!RD.text)return readerLoad();
+  let n=0;const paras=RD.text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const html=paras.map((p,pi)=>{const parts=p.split(/(\s+)/).map(t=>/^\s+$/.test(t)||!t?t:`<span data-act="rw" data-i="${n}" class="${RD.marks[n]?'rd-h'+RD.marks[n++]:(n++,'')}">${esc(t)}</span>`).join('');
+    return pi===0&&p.length<70?`<h4>${parts}</h4>`:`<p>${parts}</p>`;}).join('');
+  const sw=[1,2,3,4].map(c=>`<button class="sw2 rd-h${c} ${rdTool.c===c?'on':''}" data-act="rcol" data-c="${c}" aria-label="צבע ${c}">&nbsp;</button>`).join('');
+  app.innerHTML=`<div class="rd-bar">${sw}<button class="${rdTool.c===0?'on':''}" data-act="rcol" data-c="0">מחק</button>
+    <button class="${rdTool.range?'on':''}" data-act="rrange">${rdTool.range?'סימון טווח':'מילה אחת'}</button>
+    <button data-act="rundo" ${rdUndo.length?'':'disabled'}>בטל</button><button data-act="rsize" data-d="2">א+</button><button data-act="rsize" data-d="-2">א-</button>
+    <button data-act="rclear">נקה סימונים</button><button data-act="rnew">טקסט אחר</button></div>
+    <p class="rd-hint" id="rdmsg">${rdTool.range?'נוגעים במילה הראשונה ואחר כך במילה האחרונה, וכל מה שביניהן נצבע.':'נוגעים במילה כדי לצבוע אותה. לסימון משפט שלם בוחרים "מילה אחת" כדי לעבור לסימון טווח.'}</p>
+    <div class="rd-text" style="font-size:${RD.size}px">${html}</div>`;
+}
+function readerLoad(){
+  app.innerHTML=`<div class="rd-load"><h3>קריאה עם מרקר</h3>
+  <p class="rd-hint">אפשר לטעון כאן כל טקסט ולסמן בו בצבעים. הטקסט והסימונים נשמרים רק במכשיר הזה.</p>
+  <p><b>דרך 1:</b> מדביקים את הטקסט כאן ולוחצים "שמירה".</p>
+  <textarea id="rdin" placeholder="הדביקי כאן את הטקסט"></textarea>
+  <div class="btns"><button class="btn" data-act="rpaste">שמירה</button></div>
+  <p><b>דרך 2:</b> בוחרים קובץ טקסט (txt) מהמכשיר.</p><input type="file" id="rdfile" accept=".txt,text/plain">
+  <p class="rd-hint" id="rdmsg"></p></div>`;
+  $('rdfile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>rdSet(String(r.result||''));r.onerror=()=>toastMsg('לא הצלחתי לקרוא את הקובץ. אפשר להדביק את הטקסט במקום.');r.readAsText(f,'utf-8');});
+}
+function rdSet(t){t=t.replace(/\r/g,'').trim();if(!t)return toastMsg('לא נמצא טקסט.');if(t.length>60000)return toastMsg('הטקסט ארוך מדי.');RD={text:t,marks:{},size:RD.size||20};rdUndo=[];rdSave();reader();}
+function rdPaint(from,to){const lo=Math.min(from,to),hi=Math.max(from,to),prev={};
+  for(let i=lo;i<=hi;i++){prev[i]=RD.marks[i]||0;if(rdTool.c)RD.marks[i]=rdTool.c;else delete RD.marks[i];}
+  rdUndo.push(prev);if(rdUndo.length>50)rdUndo.shift();rdSave();
+  for(let i=lo;i<=hi;i++){const el=document.querySelector(`.rd-text [data-i="${i}"]`);if(el)el.className=RD.marks[i]?'rd-h'+RD.marks[i]:'';}
+  const u=document.querySelector('[data-act=rundo]');if(u)u.disabled=false;}
+function readerAct(a,el){
+  if(a==='rw'){const i=+el.dataset.i;
+    if(!rdTool.range){if(rdTool.c&&RD.marks[i]===rdTool.c){const prev={[i]:RD.marks[i]};delete RD.marks[i];rdUndo.push(prev);rdSave();el.className='';return;}return rdPaint(i,i);}
+    if(rdTool.start===null){rdTool.start=i;el.classList.add('st');toastMsg('עכשיו נוגעים במילה האחרונה.');return;}
+    const s0=rdTool.start;rdTool.start=null;document.querySelectorAll('.rd-text .st').forEach(x=>x.classList.remove('st'));rdPaint(s0,i);toastMsg('אפשר לסמן עוד טווח.');return;}
+  if(a==='rcol'){rdTool.c=+el.dataset.c;return reader();}
+  if(a==='rrange'){rdTool.range=!rdTool.range;rdTool.start=null;return reader();}
+  if(a==='rundo'){const prev=rdUndo.pop();if(prev){for(const k in prev){if(prev[k])RD.marks[k]=prev[k];else delete RD.marks[k];}rdSave();}return reader();}
+  if(a==='rsize'){RD.size=Math.max(14,Math.min(34,(RD.size||20)+(+el.dataset.d)));rdSave();return reader();}
+  if(a==='rclear'){if(!Object.keys(RD.marks).length)return;if(!confirm('למחוק את כל הסימונים?'))return;rdUndo.push({...RD.marks});RD.marks={};rdSave();return reader();}
+  if(a==='rnew'){if(!confirm('לטעון טקסט אחר? הטקסט הזה והסימונים שלו יימחקו מהמכשיר.'))return;RD={text:'',marks:{},size:RD.size};rdUndo=[];rdSave();return readerLoad();}
+  if(a==='rpaste'){return rdSet(($('rdin')||{}).value||'');}
+}
+
 /* ===== Events ===== */
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el||el.disabled)return;
   if(rec&&el.dataset.act!=='mic')softStop();
   const a=el.dataset.act;
   if(a==='home')return home();
-  if(!/^(ans|tcheck|dcheck|say|sayslow|tile|tback|fyes|fno|msel|mcheck)$/.test(a))sfx('tap');
+  if(!/^(ans|tcheck|dcheck|say|sayslow|tile|tback|fyes|fno|msel|mcheck|rw)$/.test(a))sfx('tap');
   if(a==='settings')return openSet();
   if(a==='closeset'){$('sheet').hidden=true;return;}
+  if(a==='reader')return reader();
+  if(/^(rw|rcol|rrange|rundo|rsize|rclear|rnew|rpaste)$/.test(a))return readerAct(a,el);
   if(a==='cat')return cat(el.dataset.id);
   if(a==='list')return list(el.dataset.id);
   if(a==='restart'){const m=el.dataset.m,id=el.dataset.id;dropSaved(m==='flash'?id+':flash':id+':'+m.split(':')[1]);if(m==='flash')return flash(id);return quiz({id,kind:m.split(':')[1]});}
