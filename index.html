@@ -428,6 +428,8 @@ const app=$('app');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a};
 const rnd=a=>a[Math.random()*a.length|0];
+// text questions: coming back mid-round keeps progress but reshuffles what is left
+const reorder=(id,sv)=>{if(!sv||id!=='t')return sv;const rest=sv.items.slice(sv.i);if(rest.length<2)return sv;let s=shuf(rest);if(s[0]===rest[0])s=[...s.slice(1),s[0]];return{...sv,items:[...sv.items.slice(0,sv.i),...s]};};
 function pick(list,n,withKnown){
   const wt=it=>{const s=P.it[it.k];if(!s)return 3;if(mastered(it.k))return .5;if(s.need)return 6;return s.w?2+Math.min(s.w,4):2;};
   let src=withKnown?list:list.filter(it=>!mastered(it.k));
@@ -625,7 +627,7 @@ curArea=null;setScene('menu');  const c=CATS[id];hdr(c.name);
 
 /* ----- Flashcards ----- */
 let F=null;
-function flash(id){curArea=id+':flash';setScene('play');const sv=getSaved(id+':flash');F=sv?{id,deck:sv.items,i:sv.i,know:sv.right||0}:{id,deck:pick(CATS[id].items,10),i:0,know:0};drawFlash();}
+function flash(id){curArea=id+':flash';setScene('play');const sv=reorder(id,getSaved(id+':flash'));F=sv?{id,deck:sv.items,i:sv.i,know:sv.right||0}:{id,deck:pick(CATS[id].items,10),i:0,know:0};drawFlash();}
 function drawFlash(){
   const c=CATS[F.id];hdr(c.name);
   if(F.i>=F.deck.length){dropSaved(F.id+':flash');return result(F.know,F.deck.length,()=>flash(F.id),F.id,'כרטיסיות');}
@@ -729,7 +731,7 @@ function quiz(cfg){
     const ok2=(mc,ty)=>P.pt==='type'?ty:P.pt==='mc'?mc:rnd([mc,ty]);
     cfg.kinds=items.map(it=>it.cat==='s'?rnd(HE?['smean','sspell','sdict']:['smean','sspell']):it.cat==='o'?ok2('ofwd','otype'):ok2('nmix','ntype'));}
   else if(cfg.known){const kn=ALL.filter(i=>mastered(i.k));if(!kn.length)return stats();items=shuf(kn).slice(0,10);title='מילים שכבר שלך';color='var(--ok)';}
-  else{const L=CATS[cfg.id].items,sv=getSaved(cfg.id+':'+cfg.kind);items=sv?sv.items:pick(L,L.length,true);cfg.resume=sv;title=CATS[cfg.id].name;color=CATS[cfg.id].c;}
+  else{const L=CATS[cfg.id].items,sv=reorder(cfg.id,getSaved(cfg.id+':'+cfg.kind));items=sv?sv.items:pick(L,L.length,true);cfg.resume=sv;title=CATS[cfg.id].name;color=CATS[cfg.id].c;}
   setScene('play');curArea=cfg.blitz?'blitz':cfg.exam?'exam':cfg.review?'review':cfg.known?'known':cfg.id+':'+cfg.kind;
   document.body.style.setProperty('--c',color);
   Q={cfg,items,i:cfg.resume?cfg.resume.i:0,right:cfg.resume?cfg.resume.right||0:0,streak:0,title,cur:null,locked:false,blitzLeft:60,t0:Date.now(),missed:[]};cfg.resume=null;
