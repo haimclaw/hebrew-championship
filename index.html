@@ -388,8 +388,8 @@ const CATS={
  s:{name:'איות',full:'איות ופירוש מילים',c:'var(--s)',ic:'א',items:S.map((x,i)=>({k:'s'+i,cat:'s',n:i+1,w:x[0],s:x[1],m:x[2],sp:x[3]||[x[0]]}))},
  o:{name:'מילים הפוכות',full:'מילים בעלות משמעות מנוגדת',c:'var(--o)',ic:'⇄',items:O.map((x,i)=>({k:'o'+i,cat:'o',n:i+1,w:x[0],a:x[1]}))},
  n:{name:'מילים נרדפות',full:'מילים בעלות משמעות קרובה',c:'var(--n)',ic:'≈',items:N.map((x,i)=>({k:'n'+i,cat:'n',n:i+1,w:x[0],a:x[1].split(', ')}))},
- l:{name:'עברית במקום לועזית',full:'מילה עברית במקום מילה לועזית',c:'var(--l)',ic:'ע',items:LZ.map((x,i)=>({k:'l'+i,cat:'l',n:i+1,w:x[0],a:x[1].split(', ')}))},
- t:{name:'שאלות על המאמר',full:'שאלות על המאמר "על השפה העברית החדשה" (עמודים 178 עד 180)',c:'#3f7fd6',ic:'?',unit:'שאלות',items:TQ.map((x,i)=>({...x,k:'t'+i,cat:'t',n:i+1,a:[x.ans||x.accept[0]]}))}
+ l:{name:'מילותיים',full:'מילה עברית במקום מילה לועזית',c:'var(--l)',ic:'ע',items:LZ.map((x,i)=>({k:'l'+i,cat:'l',n:i+1,w:x[0],a:x[1].split(', ')}))},
+ t:{name:'שאלות על פי הטקסט',full:'שאלות על פי הטקסט "על השפה העברית החדשה" (עמודים 178 עד 180)',c:'#3f7fd6',ic:'?',unit:'שאלות',items:TQ.map((x,i)=>({...x,k:'t'+i,cat:'t',n:i+1,a:[x.ans||x.accept[0]]}))}
 };
 const ALL=[...CATS.s.items,...CATS.o.items,...CATS.n.items,...CATS.l.items,...CATS.t.items];
 /* typed answers: every word gets the same number of fields (the most any word in that list has), so the fields don't hint how many answers exist */
@@ -555,10 +555,10 @@ let timer=null,qtimer=null;const stopQ=()=>{if(qtimer){clearInterval(qtimer);qti
 function home(){
   stopTimer();curArea=null;setScene('menu');hdr();
   const mk=mistakes().length;
-  app.innerHTML=`<section class="hero"><div><h2>אליפות העברית</h2><p>כיתה ד' · איות, הפכים, נרדפות ועברית במקום לועזית</p><span class="count">${countTxt()}</span></div><div>${OWL}</div></section>
+  app.innerHTML=`<section class="hero"><div><h2>אליפות העברית</h2><p>כיתה ד' · איות, הפכים, נרדפות ומילותיים</p><span class="count">${countTxt()}</span></div><div>${OWL}</div></section>
   <section class="final" aria-label="הגמר"><h3>הגמר ביום שני, 4 בינואר</h3><p class="when">שלושה שלבים. בכל שלב אפשר לקפוץ לתרגול המתאים:</p>
   <div class="stage"><span class="sn"><b>שלב 1 · איות</b></span><button class="pr" style="--c2:var(--s)" data-act="cat" data-id="s">איות</button><button class="pr" style="--c2:#5b3fd6" data-act="go" data-id="s" data-m="quiz:sdict">הכתבה</button></div>
-  <div class="stage"><span class="sn"><b>שלב 2 · נרדפות, הפכים ושאלות על טקסטים</b><small>את המאמר אפשר לטעון למסך הקריאה ולסמן בו במרקר</small></span><button class="pr" style="--c2:var(--n)" data-act="cat" data-id="n">נרדפות</button><button class="pr" style="--c2:var(--o)" data-act="cat" data-id="o">הפכים</button><button class="pr" style="--c2:#3f7fd6" data-act="go" data-id="t" data-m="quiz:tq">שאלות על המאמר</button><button class="pr" style="--c2:#7a5cd6" data-act="reader">קריאה עם מרקר</button></div>
+  <div class="stage"><span class="sn"><b>שלב 2 · נרדפות, הפכים ושאלות על טקסטים</b><small>את המאמר אפשר לטעון למסך הקריאה ולסמן בו במרקר</small></span><button class="pr" style="--c2:var(--n)" data-act="cat" data-id="n">נרדפות</button><button class="pr" style="--c2:var(--o)" data-act="cat" data-id="o">הפכים</button><button class="pr" style="--c2:#3f7fd6" data-act="go" data-id="t" data-m="quiz:tq">שאלות על פי הטקסט</button><button class="pr" style="--c2:#7a5cd6" data-act="reader">קריאה עם מרקר</button></div>
   <div class="stage"><span class="sn"><b>שלב 3 · חידון קהוט על מה שנלמד החודש</b><small>חידון מהיר בטלפון, אז כדאי לתרגל מהר</small></span><button class="pr" style="--c2:var(--o)" data-act="blitz">אתגר מהיר</button><button class="pr" style="--c2:#5b3fd6" data-act="exam">מבחן בזמן</button></div>
   <div class="bring"><b>להביא לגמר</b>חולצה לבנה, לוח מחיק, טוש מחיק ומחק, וגם סמארטפון לשלב 3</div></section>
   <div class="cats">${Object.entries(CATS).map(([id,c])=>{const t=c.items.length,m=c.items.filter(i=>mastered(i.k)).length;
@@ -577,10 +577,10 @@ function stats(){
   const known=ALL.filter(i=>mastered(i.k));
   const hard=ALL.filter(i=>st(i.k).w>0).sort((a,b)=>st(b.k).w-st(a.k).w||st(a.k).c-st(b.k).c).slice(0,12);
   const lab=i=>i.cat==='t'?`${esc(i.w)} <small>${esc(i.a[0])}</small>`:i.cat==='o'?`${esc(i.w)} ⇄ ${esc(i.a.join(' / '))}`:i.cat==='l'?`${esc(i.w)} = ${esc(i.a.join(' / '))}`:esc(i.w);
-  const M=[['s','איות (בחירה ובנייה)','var(--s)'],['d','הכתבה','#5b3fd6'],['o','הפכים (בחירה)','var(--o)'],['ot','הפכים (הקלדה)','var(--o)'],['n','נרדפות (בחירה)','var(--n)'],['nt','נרדפות (הקלדה)','var(--n)'],['l','עברית במקום לועזית (בחירה)','var(--l)'],['lt','עברית במקום לועזית (הקלדה)','var(--l)'],['lr','לועזית מעברית (בחירה)','var(--l)'],['lrt','לועזית מעברית (הקלדה)','var(--l)'],['t','שאלות על המאמר','#3f7fd6'],['tt','שאלות על המאמר (הקלדה)','#3f7fd6']];
+  const M=[['s','איות (בחירה ובנייה)','var(--s)'],['d','הכתבה','#5b3fd6'],['o','הפכים (בחירה)','var(--o)'],['ot','הפכים (הקלדה)','var(--o)'],['n','נרדפות (בחירה)','var(--n)'],['nt','נרדפות (הקלדה)','var(--n)'],['l','מילותיים (בחירה)','var(--l)'],['lt','מילותיים (הקלדה)','var(--l)'],['lr','לועזית מעברית (בחירה)','var(--l)'],['lrt','לועזית מעברית (הקלדה)','var(--l)'],['t','שאלות על פי הטקסט','#3f7fd6'],['tt','שאלות על פי הטקסט (הקלדה)','#3f7fd6']];
   const tp=pct(tot),ar=P.ar||{};
   const AREAS=[['s:flash','כרטיסיות איות','go','s','flash'],['s:sdict','הכתבה','go','s','quiz:sdict'],['s:smean','מה הפירוש?','go','s','quiz:smean'],['s:sspell','איך כותבים?','go','s','quiz:sspell'],['s:stiles','בונים את המילה','go','s','quiz:stiles'],
-    ['o:flash','כרטיסיות הפכים','go','o','flash'],['o:otype','מקלידים את ההפך','go','o','quiz:otype'],['o:ofwd','מה ההפך?','go','o','quiz:ofwd'],['n:flash','כרטיסיות נרדפות','go','n','flash'],['n:ntype','מקלידים מילה נרדפת','go','n','quiz:ntype'],['n:nmix','מה דומה?','go','n','quiz:nmix'],['l:flash','כרטיסיות עברית במקום לועזית','go','l','flash'],['l:ltype','מקלידים את המילה העברית','go','l','quiz:ltype'],['l:lfwd','מה המילה העברית?','go','l','quiz:lfwd'],['l:lrtype','איך אומרים בלועזית?','go','l','quiz:lrtype'],['l:lrfwd','מה המילה הלועזית?','go','l','quiz:lrfwd'],['t:tq','שאלות על המאמר','go','t','quiz:tq'],['t:flash','כרטיסיות על המאמר','go','t','flash'],['blitz','אתגר מהיר','blitz'],['exam','מבחן בזמן','exam'],['review','תיקון טעויות','review']];
+    ['o:flash','כרטיסיות הפכים','go','o','flash'],['o:otype','מקלידים את ההפך','go','o','quiz:otype'],['o:ofwd','מה ההפך?','go','o','quiz:ofwd'],['n:flash','כרטיסיות נרדפות','go','n','flash'],['n:ntype','מקלידים מילה נרדפת','go','n','quiz:ntype'],['n:nmix','מה דומה?','go','n','quiz:nmix'],['l:flash','כרטיסיות מילותיים','go','l','flash'],['l:ltype','מקלידים את המילה העברית','go','l','quiz:ltype'],['l:lfwd','מה המילה העברית?','go','l','quiz:lfwd'],['l:lrtype','איך אומרים בלועזית?','go','l','quiz:lrtype'],['l:lrfwd','מה המילה הלועזית?','go','l','quiz:lrfwd'],['t:tq','שאלות על פי הטקסט','go','t','quiz:tq'],['t:flash','כרטיסיות על פי הטקסט','go','t','flash'],['blitz','אתגר מהיר','blitz'],['exam','מבחן בזמן','exam'],['review','תיקון טעויות','review']];
   const allQ=Object.values(ar).reduce((a,x)=>a+x.q,0);
   const areaRow=([k,name,act,id,m])=>{const x=ar[k]||{q:0,t:0},none=x.q===0,few=!none&&x.q<5;
     if(k==='review'&&!mistakes().length&&none)return'';
@@ -604,7 +604,7 @@ function cat(id){
     o:[['flash','כרטיסיות','מילה וההפך שלה','כ'],['quiz:otype','מקלידים את ההפך','בלי אפשרויות, כמו בתחרות','✎'],['quiz:ofwd','מה ההפך?','בוחרים את המילה ההפוכה','⇄']],
     n:[['flash','כרטיסיות','מילה והמילים הקרובות לה','כ'],['quiz:ntype','מקלידים מילה נרדפת','בלי אפשרויות, כמו בתחרות','✎'],['quiz:nmix','מה דומה?','מוצאים מילה קרובה במשמעות','≈']],
     l:[['flash','כרטיסיות','מילה לועזית והמילה העברית שלה','כ'],['quiz:ltype','מקלידים את המילה העברית','בלי אפשרויות, כמו בתחרות','✎'],['quiz:lfwd','מה המילה העברית?','בוחרים את המילה העברית הנכונה','ע'],['quiz:lrtype','איך אומרים בלועזית?','שומעים מילה בעברית ומקלידים או אומרים את הלועזית','✎'],['quiz:lrfwd','מה המילה הלועזית?','שומעים מילה בעברית ובוחרים את הלועזית','?']],
-    t:[['quiz:tq','שאלות על המאמר','בחירה, נכון או לא נכון, ותשובות קצרות','?'],['flash','כרטיסיות','שאלה, ומאחור התשובה וההסבר','כ']]}[id];
+    t:[['quiz:tq','שאלות על פי הטקסט','בחירה, נכון או לא נכון, ותשובות קצרות','?'],['flash','כרטיסיות','שאלה, ומאחור התשובה וההסבר','כ']]}[id];
   const skey=m=>m==='flash'?id+':flash':id+':'+m.split(':')[1];
   const pt=P.pt||'both',Mv=M.filter(m=>!(pt==='mc'&&/:(otype|ntype|ltype|lrtype)$/.test(m[0]))&&!(pt==='type'&&/:(ofwd|nmix|lfwd|lrfwd)$/.test(m[0])));
   app.innerHTML=`<h3>${c.full}</h3><div class="modes">${Mv.map(m=>{const sv=getSaved(skey(m[0]));
@@ -637,7 +637,7 @@ function drawFlash(){
   else if(it.cat==='l')back=`<p class="ask">בעברית אומרים במקום ${esc(it.w)}</p><div class="big">${esc(it.a.join(' / '))}</div>`;
   else back=`<p class="ask">מילים קרובות ל${esc(it.w)}</p><div class="syns">${it.a.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
   app.innerHTML=`<div class="qtop"><span>${F.i+1}/${F.deck.length}</span><div class="prog"><i style="width:${F.i/F.deck.length*100}%"></i></div></div>
-  <div class="flash"><div class="fc" id="fc" data-act="flip" role="button" tabindex="0" aria-label="הפוך כרטיס"><div class="face front"><p class="ask">${it.cat==='t'?'שאלה על המאמר':it.cat==='s'?'מה פירוש המילה?':it.cat==='o'?'מה ההפך?':it.cat==='l'?'מה המילה העברית?':'מה דומה לה?'}</p><div class="big">${esc(it.w)}</div>${it.cat==='s'?sayBtn(it.sp[0]):''}<p class="hint">לחצי כדי להפוך</p></div><div class="face back">${back}</div></div></div>
+  <div class="flash"><div class="fc" id="fc" data-act="flip" role="button" tabindex="0" aria-label="הפוך כרטיס"><div class="face front"><p class="ask">${it.cat==='t'?'שאלה על פי הטקסט':it.cat==='s'?'מה פירוש המילה?':it.cat==='o'?'מה ההפך?':it.cat==='l'?'מה המילה העברית?':'מה דומה לה?'}</p><div class="big">${esc(it.w)}</div>${it.cat==='s'?sayBtn(it.sp[0]):''}<p class="hint">לחצי כדי להפוך</p></div><div class="face back">${back}</div></div></div>
   <div class="btns"><button class="btn alt" data-act="fno">עוד לא</button><button class="btn" data-act="fyes">ידעתי!</button></div>`;
 }
 
@@ -648,7 +648,7 @@ function makeQ(it,kind){
   const c=CATS[it.cat];
   if(it.cat==='t'){
     /* questions on the article; the explanation shows after every answer, right or wrong */
-    const pr=`<p class="ask">שאלה על המאמר</p><div class="tq">${esc(it.w)}</div>`;
+    const pr=`<p class="ask">שאלה על פי הטקסט</p><div class="tq">${esc(it.w)}</div>`;
     if(it.ty==='type')return{it,kind:'type',accept:[it.accept[0]],alt:it.accept,ans:it.accept[0],shown:it.w,ex:esc(it.ex),why:esc(it.ex),
       prompt:pr+`<div id="dh" hidden><p class="ask">התשובה מתחילה באות ${esc(it.accept[0][0])}</p></div>`};
     const opts=it.ty==='tf'?['נכון','לא נכון']:shuf([it.ans,...it.opts]);
