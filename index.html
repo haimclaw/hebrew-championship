@@ -38,8 +38,8 @@ main{max-width:720px;margin:0 auto;padding:16px 14px 60px}
 .rd-bar button{height:40px;min-width:40px;padding:0 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:14px;color:inherit}
 .rd-bar .sw2{width:40px;padding:0}.rd-bar .on{outline:3px solid var(--text,#333);outline-offset:1px}
 .rd-text{line-height:2.1;user-select:none;-webkit-user-select:none}.rd-text p{margin:0 0 14px}.rd-text h4{margin:0 0 12px;font-size:1.25em}
-.rd-text span{border-radius:4px;padding:1px 0;cursor:pointer}.rd-text span.st{outline:2px dashed var(--o)}
-.rd-h1{background:#ffe066;color:#222}.rd-h2{background:#9be7a6;color:#222}.rd-h3{background:#ffb3c7;color:#222}.rd-h4{background:#a8d4ff;color:#222}
+.rd-text span{border-radius:4px;padding:.3em 0;cursor:pointer}.rd-text span.st{outline:2px dashed var(--o)}
+.rd-h1,.rd-bar .rd-h1{background:#ffe066;color:#222}.rd-h2,.rd-bar .rd-h2{background:#9be7a6;color:#222}.rd-h3,.rd-bar .rd-h3{background:#ffb3c7;color:#222}.rd-h4,.rd-bar .rd-h4{background:#a8d4ff;color:#222}
 .rd-load textarea{width:100%;min-height:200px;border:2px solid var(--line);border-radius:14px;padding:10px;font:inherit;background:var(--card);color:inherit}
 .rd-hint{color:var(--muted);font-size:14px;margin:4px 0 10px}
 .tq{font-size:21px;font-weight:700;line-height:1.45;margin:6px 0 4px}
@@ -1013,6 +1013,11 @@ function readerAct(a,el){
   if(a==='rpaste'){return rdSet(($('rdin')||{}).value||'');}
 }
 
+/* a tap between words or between lines picks the nearest word, so a finger that misses a little still marks */
+document.addEventListener('click',e=>{const box=e.target.closest&&e.target.closest('.rd-text');if(!box||e.target.closest('[data-act]'))return;
+  let best=null,bd=1e9;for(const sp of box.querySelectorAll('[data-act=rw]')){const r=sp.getBoundingClientRect();
+    const dx=Math.max(r.left-e.clientX,0,e.clientX-r.right),dy=Math.max(r.top-e.clientY,0,e.clientY-r.bottom),d=dx*dx+dy*dy;if(d<bd){bd=d;best=sp;}}
+  if(best&&bd<=40*40)readerAct('rw',best);});
 /* ===== Events ===== */
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el||el.disabled)return;
